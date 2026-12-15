@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>California urban-to-rural migration | Blue Lamb Ventures</title>
+<meta name="claude:search" content="An interactive county map of California showing net migration and income moving from urban cores to rural and exurban counties, alongside job growth, remote work, home values, commuting distance and age shifts. Viewers switch between Technology, Capital and Community themes, hover counties and read a sortable table. Navy, teal and olive data map with a lamb logo header.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:light dark;
+--navy:#184678;--teal:#31A1C2;--peri:#709EDA;--olive:#6D8C2E;--cream:#FFF6E9;
+--bg:light-dark(#FFF6E9,#0f2238);--card:light-dark(#ffffff,#16304d);--ink:light-dark(#13253b,#f3ede2);
+--muted:light-dark(#4f5f72,#b7c3d1);--line:light-dark(#e6dccb,#28476b);--sea:light-dark(#e9eef2,#0b1b2e);
+--accent:light-dark(#184678,#8fc6e0);--gain:light-dark(#5a7524,#a9c46a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0;font-weight:800}
+h1{font-size:clamp(28px,3.6vw,44px);max-width:28ch}
+h2{font-size:clamp(24px,3vw,34px);margin-bottom:8px}
+h3{font-size:18px;font-weight:600}
+a{color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+header.brand{background:#184678;color:#FFF6E9}
+header.brand .wrap{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+header.brand img{width:46px;height:auto}
+.wordmark{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:24px;letter-spacing:.2px}
+.tag{margin-inline-start:auto;font-size:14px;opacity:.85}
+.hero{padding:28px 0 18px}
+.hero p.lede{font-size:18px;max-width:70ch;color:var(--muted);margin:12px 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:22px 0 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:36px;line-height:1.05;color:var(--accent)}
+.stat span{font-size:14.5px;color:var(--muted)}
+.app{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;margin:22px auto 8px}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tabs button{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:#184678;color:#FFF6E9;border-color:#184678}
+:root[data-theme=dark] .tabs button[aria-pressed=true]{background:#31A1C2;border-color:#31A1C2;color:#0f2238}
+.tabs button:focus-visible,select:focus-visible,label:focus-within{outline:3px solid var(--teal);outline-offset:2px}
+.metrics{display:flex;flex-direction:column;gap:4px}
+.metrics label{display:flex;gap:8px;align-items:flex-start;padding:8px 8px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1.3}
+.metrics label:has(input:checked){background:light-dark(#eef5f8,#1f3d60)}
+.metrics input{margin-top:3px;accent-color:#184678}
+.theme-note{font-size:14px;color:var(--muted);margin:0}
+.legend .ttl{font-weight:600;font-size:14px;margin-bottom:6px}
+.legend .bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px}
+.legend .bar i{height:14px;border-radius:3px}
+.legend .ticks{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;font-size:12.5px;color:var(--muted);margin-top:3px}
+.legend .ticks span{text-align:center}
+.legend .na{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);margin-top:8px}
+.legend .na i{width:14px;height:14px;border-radius:3px;background:repeating-linear-gradient(45deg,#cfd6dd 0 3px,transparent 3px 6px);border:1px solid #b9c2cb}
+.toggles{display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.toggles label{display:flex;gap:8px;align-items:center;min-height:32px;cursor:pointer}
+select{font:16px "Hanken Grotesk",sans-serif;padding:8px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;width:100%}
+.mapbox{position:relative;background:var(--sea);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:620px}
+#map{position:absolute;inset:0;background:var(--sea)}
+@media(max-width:860px){.mapbox{min-height:520px}}
+.disc{position:absolute;left:10px;bottom:10px;z-index:500;max-width:min(92%,430px);background:light-dark(rgba(255,246,233,.94),rgba(15,34,56,.92));border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.35;color:var(--ink)}
+.disc strong{color:var(--accent)}
+.detail{position:absolute;right:10px;top:10px;z-index:500;width:min(300px,calc(100% - 20px));max-height:calc(100% - 20px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;display:none;box-shadow:0 6px 24px rgba(0,0,0,.15)}
+.detail.on{display:block}
+.detail h3{margin-bottom:2px}
+.detail .ty{color:var(--muted);font-size:13px;margin-bottom:8px}
+.detail dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;margin:4px 0 10px}
+.detail dt{color:var(--muted)}.detail dd{margin:0;text-align:end;font-weight:600;font-variant-numeric:tabular-nums}
+.detail .grp{font-weight:700;font-size:13px;color:var(--accent);margin-top:6px}
+.detail button{float:right;border:0;background:transparent;color:var(--muted);font-size:20px;cursor:pointer;min-width:32px;min-height:32px}
+.leaflet-container{font:inherit;background:var(--sea)}
+.leaflet-tooltip.tt{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.18);padding:8px 10px;font-size:13.5px;line-height:1.35}
+.tt b{font-size:15px}.tt .v{font-size:18px;font-weight:700;color:var(--accent)}
+.badge{position:absolute;right:10px;bottom:10px;z-index:500;font-size:12px;background:#184678;color:#FFF6E9;border-radius:999px;padding:5px 11px;display:flex;gap:6px;align-items:center}
+.badge img{width:18px}
+section{padding:30px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card p{margin:4px 0 12px;color:var(--muted);font-size:15px}
+.rows{display:flex;flex-direction:column;gap:9px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5.2em;gap:8px;align-items:center;font-size:14.5px}
+.row .trk{position:relative;height:16px;background:light-dark(#f2ece2,#1d3958);border-radius:4px}
+.row .fill{position:absolute;top:0;bottom:0;border-radius:4px}
+.row .zero{position:absolute;top:-3px;bottom:-3px;width:1.5px;background:var(--muted)}
+.row .num{text-align:end;font-variant-numeric:tabular-nums;font-weight:600}
+.typekey{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin:2px 0 10px}
+.typekey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start}
+th{font-size:13.5px;color:var(--muted);font-weight:600}
+th button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;min-height:32px}
+td.n{text-align:end;font-variant-numeric:tabular-nums}
+.tablewrap{max-height:520px;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.method li{margin-bottom:6px}
+.method{font-size:15px;color:var(--muted);max-width:80ch}
+footer{background:#184678;color:#FFF6E9;padding:22px 0;margin-top:20px;font-size:14px}
+footer .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+footer img{width:36px}
+footer .d{opacity:.85;flex-basis:100%}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="brand"><div class="wrap">
+  <img src="__LOGO__" alt="Blue Lamb Ventures lamb logo">
+  <span class="wordmark">Blue Lamb Ventures</span>
+  <span class="tag">Technology • Capital • Community</span>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <h1 id="headline">After 2019, California's urban cores sent more people, and far more income, to the rest of the state</h1>
+  <p class="lede" id="lede">County-to-county tax data, jobs, housing, commuting and age data for all 58 counties. Urban cores are the nine dense, large-metro counties (Bay Area, Los Angeles, Orange, San Diego, Sacramento). Rural means nonmetro under USDA's 2023 codes.</p>
+  <div class="stats" id="stats"></div>
+</div>
+
+<div class="wrap app">
+  <aside class="panel" aria-label="Map controls">
+    <div class="tabs" role="group" aria-label="Theme">
+      <button id="t-tech" data-theme-key="tech" aria-pressed="false">Technology</button>
+      <button id="t-capital" data-theme-key="capital" aria-pressed="false">Capital</button>
+      <button id="t-community" data-theme-key="community" aria-pressed="true">Community</button>
+    </div>
+    <p class="theme-note" id="themeNote"></p>
+    <div class="metrics" id="metrics" role="radiogroup" aria-label="Metric"></div>
+    <div class="legend" id="legend"></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="showArcs" checked> Show net flows out of urban cores</label>
+      <select id="arcDest" aria-label="Flow destinations">
+        <option value="all">Largest flows to any county</option>
+        <option value="Rural">Largest flows to rural counties</option>
+      </select>
+      <label><input type="checkbox" id="showCores" checked> Outline urban-core counties</label>
+    </div>
+  </aside>
+  <div class="mapbox">
+    <div id="map" role="img" aria-label="Map of California counties colored by the selected metric"></div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+    <div class="disc"><strong>Illustrative.</strong> __DISCLAIMER__ Public data, county aggregates only.</div>
+    <div class="badge"><img src="__LOGO__" alt="">__BADGE__</div>
+  </div>
+</div>
+
+<section><div class="wrap">
+  <h2>Where the gap opened up</h2>
+  <div class="typekey" id="typekey"></div>
+  <div class="cols" id="compare"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 id="flowsTitle">Biggest net moves out of the urban cores</h2>
+  <p class="theme-note">Net people per year moving from an urban-core county to each destination, tax years 2019 to 2023, against 2015 to 2019. IRS hides any county pair with fewer than 20 households.</p>
+  <div class="cols">
+    <div class="card"><h3>To any county</h3><div class="rows" id="flowsAll"></div></div>
+    <div class="card"><h3>To rural counties</h3><div class="rows" id="flowsRural"></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Every county, current metric</h2>
+  <p class="theme-note" id="tableNote"></p>
+  <div class="tablewrap"><table class="stack" id="tbl"><thead><tr>
+    <th><button data-sort="county">County</button></th><th><button data-sort="typology">Type</button></th>
+    <th class="n"><button data-sort="v" id="thMetric">Value</button></th><th class="n"><button data-sort="pop_2024">Population 2024</button></th>
+  </tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section><div class="wrap"><div class="method">
+  <h2>How this was built</h2>
+  <ul>
+    <li><b>Migration and capital:</b> IRS Statistics of Income county-to-county migration, filing years 2015 to 2023. "Income" is the adjusted gross income of the households that moved, in nominal dollars. IRS hides pairs under 20 households, so very small counties (Alpine, Modoc, Sierra, Trinity) show as not published.</li>
+    <li><b>Population and age:</b> Census Population Estimates, vintages 2020 and 2024 (net domestic migration, median age, age groups).</li>
+    <li><b>Jobs and industry:</b> BLS QCEW annual averages, 2019 and 2024. Tech and knowledge jobs are private Information (NAICS 51) plus Professional, Scientific and Technical Services (NAICS 54). BLS withholds some small-county cells.</li>
+    <li><b>Housing:</b> Zillow Home Value Index (mid-tier, all homes) from December 2019 to the latest month; ACS 2020–2024 home value, rent and income.</li>
+    <li><b>Commuting:</b> LEHD LODES 2019 and 2022 home-to-work pairs, aggregated to census tracts; distance is straight-line between tract centers. ACS 2020–2024 for remote work and travel time.</li>
+    <li><b>County types:</b> USDA ERS Rural-Urban Continuum Codes 2023. Urban core = RUCC 1 and at least 750 people per square mile. Rural = RUCC 4 to 9.</li>
+    <li>Prison populations are counted where the prison is, which pulls down net migration in Lassen, Del Norte, Amador and Kings as prisons emptied after 2020.</li>
+  </ul>
+  <p>Code and data: the ETL scripts in this repository rebuild every number here from the public sources.</p>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+  <img src="__LOGO__" alt="">
+  <strong>Blue Lamb Ventures</strong><span>__BADGE__</span>
+  <span class="d">__DISCLAIMER__</span>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const COUNTIES = __COUNTIES__;
+const ARCS = __ARCS__;
+const S = __STATS__;
+
+const DIV = ["#184678","#4A77B4","#A9C3EA","#ECEAE4","#C3D396","#8AA64A","#4F661C"];
+const SEQ = ["#E3F1F5","#B3DBE7","#7CC3D8","#31A1C2","#23739C","#184678"];
+const TYPES = {"Urban core":"#184678","Suburban / small metro":"#31A1C2","Rural":"#6D8C2E"};
+
+const fmt = {
+  pct: v => (v>0?"+":"") + v.toFixed(1) + "%",
+  pctAbs: v => v.toFixed(1) + "%",
+  pts: v => (v>0?"+":"") + v.toFixed(1) + " pts",
+  rate: v => (v>0?"+":"") + v.toFixed(1),
+  yrs: v => (v>0?"+":"") + v.toFixed(1) + " yrs",
+  musd: v => (v<0?"−$":"$") + Math.abs(v).toFixed(Math.abs(v)<10?1:0) + "M",
+  usd: v => "$" + Math.round(v).toLocaleString("en-US"),
+  usdS: v => (v<0?"−$":"+$") + Math.abs(Math.round(v)).toLocaleString("en-US"),
+  ratio: v => v.toFixed(1) + "×",
+  mi: v => v.toFixed(1) + " mi",
+  int: v => Math.round(v).toLocaleString("en-US"),
+};
+
+const THEMES = {
+  tech: {note:"Remote work and knowledge-economy jobs: the technology that lets people move away from the office.", metrics:[
+    {k:"wfh_pct", l:"Workers who work from home, 2020–24", f:"pctAbs", s:"seq"},
+    {k:"tech_emp_chg_pct", l:"Tech and knowledge jobs, change 2019–24", f:"pct", s:"div"},
+    {k:"tech_share_2024", l:"Tech and knowledge share of private jobs, 2024", f:"pctAbs", s:"seq"},
+    {k:"emp_chg_pct", l:"All jobs, change 2019–24", f:"pct", s:"div"},
+  ]},
+  capital: {note:"Household income that moves with migrants, and what it does to home prices and pay.", metrics:[
+    {k:"net_agi_per_res_post", l:"Net income arriving from urban cores, $ per resident a year, 2019–23", f:"usdS", s:"div"},
+    {k:"net_agi_from_cores_musd_post", l:"Net income arriving from urban cores, total $ a year, 2019–23", f:"musd", s:"div"},
+    {k:"agi_per_return_in_from_cores_post", l:"Average income of households arriving from cores", f:"usd", s:"seq"},
+    {k:"zhvi_chg_pct", l:"Home values, change since Dec 2019", f:"pct", s:"seq"},
+    {k:"price_to_income", l:"Home value to household income, 2020–24", f:"ratio", s:"seq"},
+    {k:"pay_chg_pct", l:"Average annual pay, change 2019–24", f:"pct", s:"seq"},
+  ]},
+  community: {note:"Who is arriving, how far they travel to work, and how the population is aging.", metrics:[
+    {k:"net_from_cores_per1k_post", l:"Net movers from urban cores per 1,000 residents a year, 2019–23", f:"rate", s:"div"},
+    {k:"net_from_cores_per1k_shift", l:"Same, change from 2015–19", f:"rate", s:"div"},
+    {k:"netdom_rate_2020_24", l:"Net domestic migration, all origins, per 1,000 a year, 2020–24", f:"rate", s:"div"},
+    {k:"commute_50mi_plus_pct_2022", l:"Workers commuting 50+ miles, 2022", f:"pctAbs", s:"seq"},
+    {k:"work_in_urban_core_pct_chg", l:"Share of workers with a job in an urban core, change 2019–22", f:"pts", s:"div"},
+    {k:"median_age_chg", l:"Median age, change 2019–24", f:"yrs", s:"div"},
+  ]},
+};
+const ALL = Object.values(THEMES).flatMap(t => t.metrics);
+let theme = "community", metric = THEMES.community.metrics[0];
+let breaks = [];
+
+/* ---------- headline stats ---------- */
+const pctUp = (a,b) => Math.round(100*(b/a-1));
+const by = S.by_type;
+const stats = [
+  ["$" + (S.agi_post/1000).toFixed(1) + "B", `a year in net household income moved from urban cores to the rest of California in 2019–23, up ${pctUp(S.agi_pre,S.agi_post)}% from $${(S.agi_pre/1000).toFixed(1)}B (nominal)`],
+  [Math.round(S.ppl_post/100)/10 + "K", `net people a year left the cores for other California counties, up ${pctUp(S.ppl_pre,S.ppl_post)}% on 2015–19`],
+  [Math.round(by.commute_50mi_plus_pct_2022["Rural"]) + "%", `of rural workers commute 50+ miles, against ${Math.round(by.commute_50mi_plus_pct_2022["Urban core"])}% in the cores (2022)`],
+  ["+" + Math.round(by.zhvi_chg_pct["Urban core"]) + "%", `home values in the cores since Dec 2019, +${Math.round(by.zhvi_chg_pct["Suburban / small metro"])}% in suburban counties and +${Math.round(by.zhvi_chg_pct["Rural"])}% in rural ones`],
+];
+document.getElementById("stats").innerHTML = stats.map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+
+/* ---------- map ---------- */
+const map = L.map("map", {zoomSnap:0.25, attributionControl:false, scrollWheelZoom:false, minZoom:5});
+const layer = L.geoJSON(COUNTIES, {style:styleFor, onEachFeature}).addTo(map);
+map.fitBounds(layer.getBounds(), {padding:[12,12]});
+new ResizeObserver(() => map.invalidateSize()).observe(document.getElementById("map"));
+map.on("focus", () => map.scrollWheelZoom.enable());
+map.on("blur", () => map.scrollWheelZoom.disable());
+const coreLayer = L.geoJSON({type:"FeatureCollection", features:COUNTIES.features.filter(f => f.properties.typology==="Urban core")},
+  {style:{color:"#0d2a4a", weight:2.6, fill:false, dashArray:"5 3"}, interactive:false}).addTo(map);
+const arcLayer = L.layerGroup().addTo(map);
+
+function values(k){ return COUNTIES.features.map(f => f.properties[k]).filter(v => v!==null && v!==undefined); }
+function computeBreaks(m){
+  const v = values(m.k).sort((a,b)=>a-b);
+  if (m.s === "div"){
+    const abs = v.map(Math.abs).sort((a,b)=>a-b);
+    const b = abs[Math.floor(abs.length*0.9)] || 1;
+    return [-5,-3,-1,1,3,5].map(x => x*b/7*1.0);
+  }
+  return [1,2,3,4,5].map(i => v[Math.floor(i*v.length/6)]);
+}
+function colorFor(v){
+  if (v===null || v===undefined) return null;
+  const pal = metric.s==="div" ? DIV : SEQ;
+  let i = 0; while (i < breaks.length && v > breaks[i]) i++;
+  return pal[i];
+}
+function styleFor(f){
+  const c = colorFor(f.properties[metric.k]);
+  const dark = document.documentElement.dataset.theme==="dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+  return c ? {fillColor:c, fillOpacity:0.92, color:dark?"#0f2238":"#ffffff", weight:1}
+           : {fillColor:"#cfd6dd", fillOpacity:0.55, color:dark?"#0f2238":"#ffffff", weight:1, dashArray:"2 2"};
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const show = (m, v) => (v===null||v===undefined) ? "Not published" : fmt[m.f](v);
+function onEachFeature(f, l){
+  l.bindTooltip(() => {
+    const p = f.properties;
+    return `<b>${esc(p.county)} County</b><br><span style="color:var(--muted)">${esc(p.typology)}</span><br>
+      <span class="v">${show(metric, p[metric.k])}</span><br>${esc(metric.l)}`;
+  }, {sticky:true, className:"tt", direction:"top", offset:[0,-8]});
+  l.on({
+    mouseover: e => e.target.setStyle({weight:2.5, color:"#13253b"}),
+    mouseout: e => layer.resetStyle(e.target),
+    click: () => openDetail(f.properties),
+  });
+}
+function openDetail(p){
+  const d = document.getElementById("detail");
+  const grp = Object.entries(THEMES).map(([k,t]) => `<div class="grp">${{tech:"Technology",capital:"Capital",community:"Community"}[k]}</div><dl>` +
+    t.metrics.map(m => `<dt>${esc(m.l)}</dt><dd>${show(m, p[m.k])}</dd>`).join("") + `</dl>`).join("");
+  const extra = p.top_gaining_sector ? `<p style="margin:4px 0 0">Biggest job gain 2019–24: <b>${esc(p.top_gaining_sector)}</b> (+${fmt.int(p.top_gaining_sector_jobs)})</p>` : "";
+  d.innerHTML = `<button aria-label="Close" id="closeDetail">×</button><h3>${esc(p.county)} County</h3>
+    <div class="ty">${esc(p.typology)} · ${fmt.int(p.pop_2024)} residents (2024)</div>${grp}${extra}`;
+  d.classList.add("on");
+  document.getElementById("closeDetail").onclick = () => d.classList.remove("on");
+}
+
+function curve(a, b, n=24){
+  const [y1,x1]=a, [y2,x2]=b, mx=(x1+x2)/2, my=(y1+y2)/2, dx=x2-x1, dy=y2-y1;
+  const cx = mx - dy*0.25, cy = my + dx*0.25, pts=[];
+  for (let i=0;i<=n;i++){ const t=i/n; pts.push([(1-t)**2*y1+2*(1-t)*t*cy+t*t*y2, (1-t)**2*x1+2*(1-t)*t*cx+t*t*x2]); }
+  return pts;
+}
+function drawArcs(){
+  arcLayer.clearLayers();
+  if (!document.getElementById("showArcs").checked) return;
+  const dest = document.getElementById("arcDest").value;
+  const list = ARCS.filter(a => dest==="all" ? true : a.t===dest).sort((a,b)=>b.n-a.n).slice(0, dest==="all"?25:20);
+  const max = Math.max(...list.map(a => a.n));
+  list.forEach(a => {
+    const w = 1.2 + 7*Math.sqrt(a.n/max);
+    const line = L.polyline(curve(a.a, a.b), {color:"#0d2a4a", weight:w, opacity:0.7, lineCap:"round"}).addTo(arcLayer);
+    L.circleMarker(a.b, {radius:Math.max(2.5,w*0.55), color:"#ffffff", weight:1.5, fillColor:"#0d2a4a", fillOpacity:1}).addTo(arcLayer);
+    line.bindTooltip(`<b>${esc(a.on)} → ${esc(a.dn)}</b><br><span class="v">${fmt.int(a.n)}</span> net people a year, 2019–23<br>${fmt.int(a.p)} a year in 2015–19`, {sticky:true, className:"tt"});
+  });
+}
+
+/* ---------- controls ---------- */
+function renderMetrics(){
+  document.getElementById("themeNote").textContent = THEMES[theme].note;
+  document.getElementById("metrics").innerHTML = THEMES[theme].metrics.map((m,i) =>
+    `<label><input type="radio" name="metric" value="${m.k}" ${m.k===metric.k?"checked":""}> <span>${esc(m.l)}</span></label>`).join("");
+  document.querySelectorAll("#metrics input").forEach(inp => inp.addEventListener("change", () => {
+    metric = ALL.find(m => m.k===inp.value); refresh();
+  }));
+}
+function renderLegend(){
+  const pal = metric.s==="div" ? DIV : SEQ;
+  const ticks = breaks.map(b => fmt[metric.f](b));
+  const nNa = COUNTIES.features.filter(f => f.properties[metric.k]===null || f.properties[metric.k]===undefined).length;
+  document.getElementById("legend").innerHTML = `<div class="ttl">${esc(metric.l)}</div>
+    <div class="bar">${pal.map(c => `<i style="background:${c}"></i>`).join("")}</div>
+    <div class="ticks" style="grid-template-columns:0.5fr repeat(${ticks.length},1fr) 0.5fr"><span></span>${ticks.map(t => `<span>${t}</span>`).join("")}<span></span></div>
+    ${metric.s==="div" ? `<div class="ticks" style="grid-auto-flow:column;display:flex;justify-content:space-between"><span>Loss</span><span>Gain</span></div>` : ""}
+    ${nNa ? `<div class="na"><i></i>Not published (${nNa} ${nNa===1?"county":"counties"})</div>` : ""}`;
+}
+let sortKey = "v", sortDir = -1;
+function renderTable(){
+  document.getElementById("thMetric").textContent = metric.l;
+  document.getElementById("tableNote").textContent = "Sorted by the metric picked on the map. Select a column heading to re-sort.";
+  const rows = COUNTIES.features.map(f => ({...f.properties, v:f.properties[metric.k]}));
+  rows.sort((a,b) => {
+    const x=a[sortKey], y=b[sortKey];
+    if (x===null||x===undefined) return 1; if (y===null||y===undefined) return -1;
+    return (typeof x==="string" ? x.localeCompare(y) : x-y) * sortDir;
+  });
+  document.querySelector("#tbl tbody").innerHTML = rows.map(r =>
+    `<tr><td>${esc(r.county)}</td><td><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${TYPES[r.typology]};margin-inline-end:6px"></i>${esc(r.typology)}</td><td class="n">${show(metric, r.v)}</td><td class="n">${fmt.int(r.pop_2024)}</td></tr>`).join("");
+}
+document.querySelectorAll("#tbl th button").forEach(b => b.addEventListener("click", () => {
+  const k = b.dataset.sort; sortDir = (k===sortKey) ? -sortDir : (k==="county"||k==="typology" ? 1 : -1); sortKey = k; renderTable();
+}));
+function refresh(){
+  breaks = computeBreaks(metric);
+  layer.setStyle(styleFor);
+  renderLegend(); renderTable();
+}
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+  theme = b.dataset.themeKey; metric = THEMES[theme].metrics[0];
+  document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-pressed", x===b ? "true" : "false"));
+  renderMetrics(); refresh();
+}));
+document.getElementById("showArcs").addEventListener("change", drawArcs);
+document.getElementById("arcDest").addEventListener("change", drawArcs);
+document.getElementById("showCores").addEventListener("change", e => e.target.checked ? coreLayer.addTo(map) : map.removeLayer(coreLayer));
+new MutationObserver(() => layer.setStyle(styleFor)).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
+
+/* ---------- comparison bars ---------- */
+const order = ["Urban core","Suburban / small metro","Rural"];
+document.getElementById("typekey").innerHTML = order.map(t => `<span><i style="background:${TYPES[t]}"></i>${t} (${S.counts[t]} counties)</span>`).join("") + `<span>Population-weighted averages</span>`;
+const cmp = [
+  ["Net domestic migration, per 1,000 a year", "Cores lost people twice as fast after 2020. Rural counties went from gaining to slightly losing, partly from emptying prisons.",
+    [["2015–19","netdom_rate_2015_19"],["2020–24","netdom_rate_2020_24"]], "rate"],
+  ["Home values since Dec 2019", "Rural homes gained the least, so they stay the cheapest relative to income.", [["Change","zhvi_chg_pct"]], "pct"],
+  ["Commuting 50+ miles, 2022", "Rural workers travel furthest, and more of them now work in an urban core.", [["Share","commute_50mi_plus_pct_2022"],["Job in a core, change 2019–22 (pts)","work_in_urban_core_pct_chg"]], "pctAbs"],
+  ["Work from home, 2020–24", "Remote work is highest in the cores, but rural counties are ahead of the suburban ring.", [["Share","wfh_pct"]], "pctAbs"],
+  ["Tech and knowledge jobs, change 2019–24", "Where BLS publishes it, rural counties added tech and knowledge jobs while the cores shed them.", [["Change","tech_emp_chg_pct"]], "pct"],
+  ["Median age, change 2019–24", "The cores aged by more than a year; the rural median age barely moved.", [["Change","median_age_chg"]], "yrs"],
+];
+document.getElementById("compare").innerHTML = cmp.map(([title, note, series, f]) => {
+  const rows = series.map(([lab,k]) => {
+    const vals = order.map(t => by[k][t]);
+    const lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), span = hi - lo || 1;
+    return (series.length>1 ? `<div style="font-size:13px;color:var(--muted);margin-top:4px">${lab}</div>` : "") + order.map(t => {
+    const v = by[k][t], left = 100*(Math.min(v,0)-lo)/span, w = 100*Math.abs(v)/span, z = 100*(0-lo)/span;
+    const ff = k==="work_in_urban_core_pct_chg" ? "pts" : f;
+    return `<div class="row"><span>${t}</span><span class="trk"><span class="fill" style="left:${left}%;width:${w}%;background:${TYPES[t]}"></span>${lo<0?`<span class="zero" style="left:${z}%"></span>`:""}</span><span class="num">${fmt[ff](v)}</span></div>`;
+  }).join("");}).join("");
+  return `<div class="card"><h3>${title}</h3><p>${note}</p><div class="rows">${rows}</div></div>`;
+}).join("");
+
+/* ---------- flow bars ---------- */
+function flowRows(list){
+  const max = Math.max(...list.map(a => a.n));
+  return list.map(a => `<div class="row" style="grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em"><span>${esc(a.on)} → ${esc(a.dn)}</span>
+    <span class="trk"><span class="fill" style="left:0;width:${100*a.n/max}%;background:${TYPES[a.t]}"></span></span><span class="num">${fmt.int(a.n)}</span></div>`).join("");
+}
+document.getElementById("flowsAll").innerHTML = flowRows([...ARCS].sort((a,b)=>b.n-a.n).slice(0,10));
+document.getElementById("flowsRural").innerHTML = flowRows(ARCS.filter(a => a.t==="Rural").sort((a,b)=>b.n-a.n).slice(0,10));
+
+renderMetrics(); refresh(); drawArcs();
+}
+</script>
+</body>
+</html>

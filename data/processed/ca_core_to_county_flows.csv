@@ -1,0 +1,339 @@
+orig,dest,net_people_per_year_post,net_people_per_year_pre,orig_name,dest_name,dest_typology
+06037,06071,21724.0,20839.0,Los Angeles,San Bernardino,Suburban / small metro
+06037,06065,14738.5,12451.0,Los Angeles,Riverside,Suburban / small metro
+06059,06065,9155.8,8473.5,Orange,Riverside,Suburban / small metro
+06073,06065,6163.0,5089.0,San Diego,Riverside,Suburban / small metro
+06001,06077,5669.5,5151.5,Alameda,San Joaquin,Suburban / small metro
+06037,06111,5606.5,4705.0,Los Angeles,Ventura,Suburban / small metro
+06037,06029,5120.5,3856.2,Los Angeles,Kern,Suburban / small metro
+06085,06077,3933.2,3433.2,Santa Clara,San Joaquin,Suburban / small metro
+06067,06061,3692.8,2464.2,Sacramento,Placer,Suburban / small metro
+06075,06041,2288.5,2118.0,San Francisco,Marin,Suburban / small metro
+06013,06095,1906.5,2201.0,Contra Costa,Solano,Suburban / small metro
+06059,06071,1611.8,1015.5,Orange,San Bernardino,Suburban / small metro
+06085,06061,1475.0,1336.0,Santa Clara,Placer,Suburban / small metro
+06085,06069,1323.2,1430.2,Santa Clara,San Benito,Suburban / small metro
+06085,06099,1262.0,1705.5,Santa Clara,Stanislaus,Suburban / small metro
+06001,06099,1160.0,1269.2,Alameda,Stanislaus,Suburban / small metro
+06067,06017,1148.2,1155.0,Sacramento,El Dorado,Suburban / small metro
+06085,06047,1143.2,1511.8,Santa Clara,Merced,Suburban / small metro
+06067,06115,1105.2,664.0,Sacramento,Yuba,Suburban / small metro
+06001,06061,1051.2,740.5,Alameda,Placer,Suburban / small metro
+06001,06095,953.2,1055.5,Alameda,Solano,Suburban / small metro
+06013,06077,919.2,916.2,Contra Costa,San Joaquin,Suburban / small metro
+06075,06097,865.0,441.5,San Francisco,Sonoma,Suburban / small metro
+06013,06061,829.0,628.0,Contra Costa,Placer,Suburban / small metro
+06085,06087,805.5,965.8,Santa Clara,Santa Cruz,Suburban / small metro
+06081,06077,768.8,709.8,San Mateo,San Joaquin,Suburban / small metro
+06081,06061,648.2,567.8,San Mateo,Placer,Suburban / small metro
+06081,06095,586.5,564.8,San Mateo,Solano,Suburban / small metro
+06037,06079,555.0,425.2,Los Angeles,San Luis Obispo,Suburban / small metro
+06037,06107,549.2,490.2,Los Angeles,Tulare,Suburban / small metro
+06085,06017,538.5,583.8,Santa Clara,El Dorado,Suburban / small metro
+06037,06019,499.2,622.5,Los Angeles,Fresno,Suburban / small metro
+06001,06097,457.0,233.8,Alameda,Sonoma,Suburban / small metro
+06013,06017,451.5,387.5,Contra Costa,El Dorado,Suburban / small metro
+06037,06083,438.8,230.0,Los Angeles,Santa Barbara,Suburban / small metro
+06085,06019,430.0,459.0,Santa Clara,Fresno,Suburban / small metro
+06081,06099,416.0,495.0,San Mateo,Stanislaus,Suburban / small metro
+06001,06017,409.0,417.2,Alameda,El Dorado,Suburban / small metro
+06059,06029,394.2,203.0,Orange,Kern,Suburban / small metro
+06081,06097,372.0,320.2,San Mateo,Sonoma,Suburban / small metro
+06075,06095,346.2,384.8,San Francisco,Solano,Suburban / small metro
+06067,06005,305.0,222.5,Sacramento,Amador,Rural
+06085,06065,285.8,187.8,Santa Clara,Riverside,Suburban / small metro
+06037,06061,276.5,233.0,Los Angeles,Placer,Suburban / small metro
+06085,06053,275.2,335.8,Santa Clara,Monterey,Suburban / small metro
+06085,06079,271.8,192.2,Santa Clara,San Luis Obispo,Suburban / small metro
+06001,06057,266.5,172.0,Alameda,Nevada,Rural
+06013,06097,254.0,146.5,Contra Costa,Sonoma,Suburban / small metro
+06075,06065,252.2,151.5,San Francisco,Riverside,Suburban / small metro
+06081,06017,251.8,241.8,San Mateo,El Dorado,Suburban / small metro
+06081,06041,238.5,217.5,San Mateo,Marin,Suburban / small metro
+06085,06039,234.0,200.2,Santa Clara,Madera,Suburban / small metro
+06001,06065,233.2,206.2,Alameda,Riverside,Suburban / small metro
+06075,06057,227.5,91.5,San Francisco,Nevada,Rural
+06075,06061,226.8,99.8,San Francisco,Placer,Suburban / small metro
+06013,06057,225.5,212.2,Contra Costa,Nevada,Rural
+06013,06065,224.2,136.2,Contra Costa,Riverside,Suburban / small metro
+06085,06097,222.8,188.5,Santa Clara,Sonoma,Suburban / small metro
+06001,06041,220.0,160.5,Alameda,Marin,Suburban / small metro
+06085,06095,215.2,289.5,Santa Clara,Solano,Suburban / small metro
+06075,06055,209.8,118.5,San Francisco,Napa,Suburban / small metro
+06001,06047,209.5,142.5,Alameda,Merced,Suburban / small metro
+06081,06087,208.8,175.0,San Mateo,Santa Cruz,Suburban / small metro
+06001,06019,205.5,189.5,Alameda,Fresno,Suburban / small metro
+06085,06057,204.0,186.2,Santa Clara,Nevada,Rural
+06037,06097,185.8,148.5,Los Angeles,Sonoma,Suburban / small metro
+06013,06099,178.2,188.0,Contra Costa,Stanislaus,Suburban / small metro
+06001,06009,175.5,160.2,Alameda,Calaveras,Rural
+06013,06009,169.2,143.0,Contra Costa,Calaveras,Rural
+06013,06089,151.2,127.5,Contra Costa,Shasta,Suburban / small metro
+06081,06057,149.8,116.5,San Mateo,Nevada,Rural
+06067,06057,148.5,66.0,Sacramento,Nevada,Rural
+06013,06055,144.8,105.2,Contra Costa,Napa,Suburban / small metro
+06059,06079,143.8,184.8,Orange,San Luis Obispo,Suburban / small metro
+06037,06077,141.2,198.2,Los Angeles,San Joaquin,Suburban / small metro
+06013,06113,139.2,57.2,Contra Costa,Yolo,Suburban / small metro
+06001,06055,132.0,63.8,Alameda,Napa,Suburban / small metro
+06059,06107,131.0,146.8,Orange,Tulare,Suburban / small metro
+06013,06007,126.5,72.0,Contra Costa,Butte,Suburban / small metro
+06075,06017,126.2,60.2,San Francisco,El Dorado,Suburban / small metro
+06001,06109,122.0,110.5,Alameda,Tuolumne,Rural
+06081,06065,121.2,119.0,San Mateo,Riverside,Suburban / small metro
+06037,06089,120.5,75.5,Los Angeles,Shasta,Suburban / small metro
+06037,06099,118.0,181.5,Los Angeles,Stanislaus,Suburban / small metro
+06059,06061,114.0,106.0,Orange,Placer,Suburban / small metro
+06075,06077,113.2,66.5,San Francisco,San Joaquin,Suburban / small metro
+06081,06019,111.2,66.5,San Mateo,Fresno,Suburban / small metro
+06067,06007,111.2,-190.5,Sacramento,Butte,Suburban / small metro
+06037,06039,110.2,104.5,Los Angeles,Madera,Suburban / small metro
+06013,06079,109.2,64.8,Contra Costa,San Luis Obispo,Suburban / small metro
+06001,06079,108.0,50.5,Alameda,San Luis Obispo,Suburban / small metro
+06085,06107,107.2,111.0,Santa Clara,Tulare,Suburban / small metro
+06075,06087,107.2,70.2,San Francisco,Santa Cruz,Suburban / small metro
+06037,06017,107.2,141.0,Los Angeles,El Dorado,Suburban / small metro
+06085,06109,105.8,117.2,Santa Clara,Tuolumne,Rural
+06085,06009,105.2,99.8,Santa Clara,Calaveras,Rural
+06081,06053,105.0,89.8,San Mateo,Monterey,Suburban / small metro
+06001,06087,104.8,65.2,Alameda,Santa Cruz,Suburban / small metro
+06067,06101,101.5,101.5,Sacramento,Sutter,Suburban / small metro
+06001,06089,100.5,92.8,Alameda,Shasta,Suburban / small metro
+06067,06089,99.2,-7.0,Sacramento,Shasta,Suburban / small metro
+06085,06005,98.5,68.2,Santa Clara,Amador,Rural
+06085,06055,97.8,64.8,Santa Clara,Napa,Suburban / small metro
+06001,06113,96.2,76.5,Alameda,Yolo,Suburban / small metro
+06013,06019,96.0,55.8,Contra Costa,Fresno,Suburban / small metro
+06081,06055,95.5,96.0,San Mateo,Napa,Suburban / small metro
+06001,06039,94.0,90.0,Alameda,Madera,Suburban / small metro
+06085,06089,93.2,132.8,Santa Clara,Shasta,Suburban / small metro
+06085,06041,93.0,71.5,Santa Clara,Marin,Suburban / small metro
+06013,06109,90.5,58.8,Contra Costa,Tuolumne,Rural
+06001,06071,89.5,66.8,Alameda,San Bernardino,Suburban / small metro
+06085,06029,89.5,67.8,Santa Clara,Kern,Suburban / small metro
+06037,06007,88.8,76.5,Los Angeles,Butte,Suburban / small metro
+06081,06079,85.5,70.2,San Mateo,San Luis Obispo,Suburban / small metro
+06059,06019,84.2,113.5,Orange,Fresno,Suburban / small metro
+06037,06051,84.0,49.8,Los Angeles,Mono,Rural
+06013,06005,84.0,98.2,Contra Costa,Amador,Rural
+06037,06057,83.2,101.5,Los Angeles,Nevada,Rural
+06037,06047,82.5,142.2,Los Angeles,Merced,Suburban / small metro
+06001,06007,82.2,58.0,Alameda,Butte,Suburban / small metro
+06081,06047,81.8,148.0,San Mateo,Merced,Suburban / small metro
+06067,06009,81.5,56.0,Sacramento,Calaveras,Rural
+06085,06007,81.0,105.8,Santa Clara,Butte,Suburban / small metro
+06085,06113,76.0,51.0,Santa Clara,Yolo,Suburban / small metro
+06037,06023,75.0,50.2,Los Angeles,Humboldt,Rural
+06037,06113,74.8,52.8,Los Angeles,Yolo,Suburban / small metro
+06037,06031,74.5,82.2,Los Angeles,Kings,Suburban / small metro
+06013,06047,74.2,31.8,Contra Costa,Merced,Suburban / small metro
+06085,06115,74.0,53.0,Santa Clara,Yuba,Suburban / small metro
+06001,06005,73.8,85.8,Alameda,Amador,Rural
+06001,06115,72.2,59.0,Alameda,Yuba,Suburban / small metro
+06013,06115,72.0,73.5,Contra Costa,Yuba,Suburban / small metro
+06075,06083,70.5,-21.2,San Francisco,Santa Barbara,Suburban / small metro
+06013,06071,69.8,-15.5,Contra Costa,San Bernardino,Suburban / small metro
+06037,06095,69.2,112.5,Los Angeles,Solano,Suburban / small metro
+06081,06109,68.8,81.0,San Mateo,Tuolumne,Rural
+06001,06045,67.5,60.8,Alameda,Mendocino,Rural
+06081,06009,66.5,55.0,San Mateo,Calaveras,Rural
+06085,06111,66.2,-31.2,Santa Clara,Ventura,Suburban / small metro
+06081,06089,65.0,60.2,San Mateo,Shasta,Suburban / small metro
+06085,06071,64.2,40.0,Santa Clara,San Bernardino,Suburban / small metro
+06037,06053,64.0,117.5,Los Angeles,Monterey,Suburban / small metro
+06013,06103,64.0,62.0,Contra Costa,Tehama,Rural
+06037,06025,62.2,116.5,Los Angeles,Imperial,Suburban / small metro
+06001,06053,61.0,46.0,Alameda,Monterey,Suburban / small metro
+06085,06033,58.8,48.0,Santa Clara,Lake,Rural
+06081,06107,58.5,26.0,San Mateo,Tulare,Suburban / small metro
+06013,06033,57.2,36.8,Contra Costa,Lake,Rural
+06001,06107,56.8,65.8,Alameda,Tulare,Suburban / small metro
+06013,06039,56.0,69.0,Contra Costa,Madera,Suburban / small metro
+06013,06029,54.8,29.2,Contra Costa,Kern,Suburban / small metro
+06037,06055,53.0,41.8,Los Angeles,Napa,Suburban / small metro
+06037,06093,52.8,58.8,Los Angeles,Siskiyou,Rural
+06037,06115,51.8,27.8,Los Angeles,Yuba,Suburban / small metro
+06001,06033,49.8,56.5,Alameda,Lake,Rural
+06075,06111,47.0,-9.0,San Francisco,Ventura,Suburban / small metro
+06075,06099,47.0,18.2,San Francisco,Stanislaus,Suburban / small metro
+06013,06107,46.8,16.2,Contra Costa,Tulare,Suburban / small metro
+06081,06113,46.5,38.0,San Mateo,Yolo,Suburban / small metro
+06073,06107,46.2,43.5,San Diego,Tulare,Suburban / small metro
+06075,06019,45.8,11.0,San Francisco,Fresno,Suburban / small metro
+06001,06101,45.5,36.2,Alameda,Sutter,Suburban / small metro
+06081,06033,45.0,33.2,San Mateo,Lake,Rural
+06081,06069,43.2,61.0,San Mateo,San Benito,Suburban / small metro
+06001,06093,43.0,28.8,Alameda,Siskiyou,Rural
+06001,06023,43.0,49.8,Alameda,Humboldt,Rural
+06013,06093,42.5,40.2,Contra Costa,Siskiyou,Rural
+06001,06029,41.8,27.5,Alameda,Kern,Suburban / small metro
+06085,06103,41.0,58.2,Santa Clara,Tehama,Rural
+06013,06101,40.0,17.0,Contra Costa,Sutter,Suburban / small metro
+06075,06053,40.0,12.2,San Francisco,Monterey,Suburban / small metro
+06037,06045,40.0,36.5,Los Angeles,Mendocino,Rural
+06075,06071,39.5,-10.0,San Francisco,San Bernardino,Suburban / small metro
+06075,06045,39.2,45.2,San Francisco,Mendocino,Rural
+06081,06045,39.2,48.5,San Mateo,Mendocino,Rural
+06037,06009,39.0,16.5,Los Angeles,Calaveras,Rural
+06059,06017,39.0,55.0,Orange,El Dorado,Suburban / small metro
+06001,06069,39.0,32.0,Alameda,San Benito,Suburban / small metro
+06013,06111,38.5,-40.8,Contra Costa,Ventura,Suburban / small metro
+06037,06033,37.0,33.5,Los Angeles,Lake,Rural
+06081,06039,36.8,15.5,San Mateo,Madera,Suburban / small metro
+06085,06045,36.8,49.0,Santa Clara,Mendocino,Rural
+06075,06113,36.2,-0.8,San Francisco,Yolo,Suburban / small metro
+06081,06007,36.0,40.8,San Mateo,Butte,Suburban / small metro
+06073,06057,36.0,48.5,San Diego,Nevada,Rural
+06081,06071,35.8,11.0,San Mateo,San Bernardino,Suburban / small metro
+06059,06051,35.5,31.2,Orange,Mono,Rural
+06085,06043,35.0,27.2,Santa Clara,Mariposa,Rural
+06001,06083,35.0,-50.0,Alameda,Santa Barbara,Suburban / small metro
+06037,06041,33.5,56.2,Los Angeles,Marin,Suburban / small metro
+06081,06005,33.5,10.5,San Mateo,Amador,Rural
+06013,06083,33.2,10.5,Contra Costa,Santa Barbara,Suburban / small metro
+06059,06023,33.0,40.5,Orange,Humboldt,Rural
+06067,06015,33.0,22.0,Sacramento,Del Norte,Rural
+06059,06089,32.2,36.2,Orange,Shasta,Suburban / small metro
+06075,06033,30.2,19.2,San Francisco,Lake,Rural
+06001,06103,29.8,47.5,Alameda,Tehama,Rural
+06059,06097,29.2,0.0,Orange,Sonoma,Suburban / small metro
+06067,06079,29.2,-0.5,Sacramento,San Luis Obispo,Suburban / small metro
+06081,06029,29.2,10.0,San Mateo,Kern,Suburban / small metro
+06085,06031,29.2,9.8,Santa Clara,Kings,Suburban / small metro
+06037,06103,29.0,38.5,Los Angeles,Tehama,Rural
+06081,06083,28.8,4.2,San Mateo,Santa Barbara,Suburban / small metro
+06001,06111,28.5,-26.2,Alameda,Ventura,Suburban / small metro
+06059,06031,28.2,39.5,Orange,Kings,Suburban / small metro
+06037,06027,28.0,77.2,Los Angeles,Inyo,Rural
+06037,06015,26.5,44.2,Los Angeles,Del Norte,Rural
+06081,06103,26.5,11.2,San Mateo,Tehama,Rural
+06059,06057,26.5,24.0,Orange,Nevada,Rural
+06059,06039,26.5,52.5,Orange,Madera,Suburban / small metro
+06081,06111,26.5,-2.8,San Mateo,Ventura,Suburban / small metro
+06081,06115,26.0,,San Mateo,Yuba,Suburban / small metro
+06059,06007,25.5,32.5,Orange,Butte,Suburban / small metro
+06067,06011,25.5,1.5,Sacramento,Colusa,Rural
+06073,06039,25.0,8.0,San Diego,Madera,Suburban / small metro
+06073,06103,25.0,22.0,San Diego,Tehama,Rural
+06037,06005,24.8,10.0,Los Angeles,Amador,Rural
+06081,06023,24.8,32.5,San Mateo,Humboldt,Rural
+06013,06087,24.5,21.8,Contra Costa,Santa Cruz,Suburban / small metro
+06075,06089,24.2,10.2,San Francisco,Shasta,Suburban / small metro
+06013,06045,24.2,52.5,Contra Costa,Mendocino,Rural
+06067,06039,23.5,3.0,Sacramento,Madera,Suburban / small metro
+06073,06089,23.2,31.0,San Diego,Shasta,Suburban / small metro
+06075,06009,23.0,,San Francisco,Calaveras,Rural
+06073,06023,22.0,40.0,San Diego,Humboldt,Rural
+06075,06079,22.0,18.8,San Francisco,San Luis Obispo,Suburban / small metro
+06085,06093,21.8,7.2,Santa Clara,Siskiyou,Rural
+06067,06035,21.5,0.8,Sacramento,Lassen,Rural
+06073,06015,21.2,,San Diego,Del Norte,Rural
+06059,06047,21.2,32.5,Orange,Merced,Suburban / small metro
+06037,06043,21.2,16.8,Los Angeles,Mariposa,Rural
+06073,06033,20.5,10.8,San Diego,Lake,Rural
+06067,06103,20.2,25.8,Sacramento,Tehama,Rural
+06013,06063,20.0,12.0,Contra Costa,Plumas,Rural
+06059,06027,20.0,42.2,Orange,Inyo,Rural
+06001,06031,19.5,0.0,Alameda,Kings,Suburban / small metro
+06075,06109,19.0,,San Francisco,Tuolumne,Rural
+06085,06023,18.5,38.2,Santa Clara,Humboldt,Rural
+06075,06047,18.2,9.8,San Francisco,Merced,Suburban / small metro
+06073,06009,17.5,1.2,San Diego,Calaveras,Rural
+06075,06039,17.5,,San Francisco,Madera,Suburban / small metro
+06073,06051,17.0,17.8,San Diego,Mono,Rural
+06037,06035,17.0,13.2,Los Angeles,Lassen,Rural
+06067,06063,16.8,37.5,Sacramento,Plumas,Rural
+06013,06031,16.5,1.5,Contra Costa,Kings,Suburban / small metro
+06067,06093,15.8,8.8,Sacramento,Siskiyou,Rural
+06013,06023,15.5,14.0,Contra Costa,Humboldt,Rural
+06073,06027,15.0,31.0,San Diego,Inyo,Rural
+06037,06069,14.2,22.2,Los Angeles,San Benito,Suburban / small metro
+06037,06101,14.0,46.0,Los Angeles,Sutter,Suburban / small metro
+06013,06053,13.8,14.0,Contra Costa,Monterey,Suburban / small metro
+06013,06043,13.5,9.8,Contra Costa,Mariposa,Rural
+06073,06045,13.5,-1.2,San Diego,Mendocino,Rural
+06085,06083,13.0,-8.2,Santa Clara,Santa Barbara,Suburban / small metro
+06073,06093,12.8,48.2,San Diego,Siskiyou,Rural
+06001,06043,11.8,10.8,Alameda,Mariposa,Rural
+06075,06023,11.2,5.2,San Francisco,Humboldt,Rural
+06037,06109,10.2,9.5,Los Angeles,Tuolumne,Rural
+06001,06063,8.8,24.0,Alameda,Plumas,Rural
+06067,06045,8.5,-13.2,Sacramento,Mendocino,Rural
+06073,06115,8.5,3.0,San Diego,Yuba,Suburban / small metro
+06073,06109,8.5,-14.2,San Diego,Tuolumne,Rural
+06037,06063,8.5,,Los Angeles,Plumas,Rural
+06075,06007,8.2,-8.2,San Francisco,Butte,Suburban / small metro
+06075,06093,8.0,,San Francisco,Siskiyou,Rural
+06001,06025,7.5,,Alameda,Imperial,Suburban / small metro
+06085,06063,7.5,,Santa Clara,Plumas,Rural
+06059,06109,7.2,10.0,Orange,Tuolumne,Rural
+06001,06035,6.8,,Alameda,Lassen,Rural
+06067,06065,6.0,3.2,Sacramento,Riverside,Suburban / small metro
+06075,06029,4.2,0.5,San Francisco,Kern,Suburban / small metro
+06073,06079,4.0,38.2,San Diego,San Luis Obispo,Suburban / small metro
+06059,06025,3.8,-14.2,Orange,Imperial,Suburban / small metro
+06067,06025,3.5,-12.5,Sacramento,Imperial,Suburban / small metro
+06067,06107,3.5,-43.8,Sacramento,Tulare,Suburban / small metro
+06073,06005,2.5,9.5,San Diego,Amador,Rural
+06073,06101,2.5,-19.0,San Diego,Sutter,Suburban / small metro
+06059,06045,1.5,14.0,Orange,Mendocino,Rural
+06059,06099,1.2,26.2,Orange,Stanislaus,Suburban / small metro
+06085,06025,1.2,12.5,Santa Clara,Imperial,Suburban / small metro
+06075,06107,0.2,1.2,San Francisco,Tulare,Suburban / small metro
+06059,06055,-0.2,33.8,Orange,Napa,Suburban / small metro
+06067,06109,-0.2,-21.2,Sacramento,Tuolumne,Rural
+06073,06017,-0.8,38.5,San Diego,El Dorado,Suburban / small metro
+06073,06007,-1.0,-19.0,San Diego,Butte,Suburban / small metro
+06073,06069,-2.2,-6.0,San Diego,San Benito,Suburban / small metro
+06067,06023,-2.5,-19.5,Sacramento,Humboldt,Rural
+06067,06021,-2.8,5.0,Sacramento,Glenn,Rural
+06059,06113,-3.8,11.0,Orange,Yolo,Suburban / small metro
+06037,06087,-4.8,-14.0,Los Angeles,Santa Cruz,Suburban / small metro
+06067,06031,-5.0,-7.2,Sacramento,Kings,Suburban / small metro
+06085,06101,-5.2,35.8,Santa Clara,Sutter,Suburban / small metro
+06059,06095,-5.5,35.0,Orange,Solano,Suburban / small metro
+06067,06033,-5.5,-17.5,Sacramento,Lake,Rural
+06059,06087,-6.0,9.2,Orange,Santa Cruz,Suburban / small metro
+06075,06031,-6.2,,San Francisco,Kings,Suburban / small metro
+06073,06061,-6.8,29.0,San Diego,Placer,Suburban / small metro
+06059,06115,-8.2,,Orange,Yuba,Suburban / small metro
+06073,06047,-15.0,-9.0,San Diego,Merced,Suburban / small metro
+06073,06035,-15.0,26.0,San Diego,Lassen,Rural
+06059,06077,-18.5,-0.2,Orange,San Joaquin,Suburban / small metro
+06073,06055,-19.0,-5.2,San Diego,Napa,Suburban / small metro
+06059,06053,-20.5,40.8,Orange,Monterey,Suburban / small metro
+06073,06029,-26.2,-27.2,San Diego,Kern,Suburban / small metro
+06067,06029,-32.0,-72.2,Sacramento,Kern,Suburban / small metro
+06073,06031,-35.8,-55.8,San Diego,Kings,Suburban / small metro
+06067,06069,-37.0,-65.5,Sacramento,San Benito,Suburban / small metro
+06059,06083,-37.0,25.2,Orange,Santa Barbara,Suburban / small metro
+06067,06083,-39.5,-71.0,Sacramento,Santa Barbara,Suburban / small metro
+06073,06095,-47.8,-21.2,San Diego,Solano,Suburban / small metro
+06067,06111,-49.5,-59.2,Sacramento,Ventura,Suburban / small metro
+06073,06097,-51.2,-28.8,San Diego,Sonoma,Suburban / small metro
+06073,06113,-55.2,-5.5,San Diego,Yolo,Suburban / small metro
+06059,06041,-58.5,-20.5,Orange,Marin,Suburban / small metro
+06073,06019,-58.5,2.2,San Diego,Fresno,Suburban / small metro
+06067,06047,-62.0,-75.2,Sacramento,Merced,Suburban / small metro
+06073,06053,-70.2,-45.8,San Diego,Monterey,Suburban / small metro
+06013,06041,-73.0,-170.2,Contra Costa,Marin,Suburban / small metro
+06073,06025,-75.0,-225.5,San Diego,Imperial,Suburban / small metro
+06067,06055,-77.2,-86.2,Sacramento,Napa,Suburban / small metro
+06067,06071,-78.0,-90.5,Sacramento,San Bernardino,Suburban / small metro
+06067,06019,-81.2,-142.2,Sacramento,Fresno,Suburban / small metro
+06073,06099,-86.5,-13.2,San Diego,Stanislaus,Suburban / small metro
+06067,06087,-89.5,-104.5,Sacramento,Santa Cruz,Suburban / small metro
+06067,06041,-92.5,-107.8,Sacramento,Marin,Suburban / small metro
+06073,06087,-92.8,-46.0,San Diego,Santa Cruz,Suburban / small metro
+06059,06111,-95.5,-80.5,Orange,Ventura,Suburban / small metro
+06073,06077,-100.5,-48.0,San Diego,San Joaquin,Suburban / small metro
+06073,06041,-126.5,-57.5,San Diego,Marin,Suburban / small metro
+06067,06053,-166.5,-166.2,Sacramento,Monterey,Suburban / small metro
+06073,06083,-190.2,-129.8,San Diego,Santa Barbara,Suburban / small metro
+06067,06097,-213.5,-360.0,Sacramento,Sonoma,Suburban / small metro
+06073,06111,-234.0,-214.2,San Diego,Ventura,Suburban / small metro
+06067,06099,-270.8,-251.8,Sacramento,Stanislaus,Suburban / small metro
+06067,06113,-379.0,-626.5,Sacramento,Yolo,Suburban / small metro
+06073,06071,-558.0,-397.5,San Diego,San Bernardino,Suburban / small metro
+06067,06077,-663.2,-546.0,Sacramento,San Joaquin,Suburban / small metro
+06067,06095,-721.0,-842.8,Sacramento,Solano,Suburban / small metro

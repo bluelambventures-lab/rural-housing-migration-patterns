@@ -1,0 +1,1159 @@
+fips,year,supersector,emp
+06001,2019,Natural resources & mining,801.0
+06001,2019,Construction,49479.0
+06001,2019,Manufacturing,84061.0
+06001,2019,"Trade, transport & utilities",137582.0
+06001,2019,Information,20564.0
+06001,2019,Financial activities,28181.0
+06001,2019,Professional & business services,134395.0
+06001,2019,Education & health,124932.0
+06001,2019,Leisure & hospitality,77997.0
+06001,2019,Other services,26541.0
+06001,2024,Natural resources & mining,868.0
+06001,2024,Construction,46514.0
+06001,2024,Manufacturing,90559.0
+06001,2024,"Trade, transport & utilities",130584.0
+06001,2024,Information,16895.0
+06001,2024,Financial activities,25520.0
+06001,2024,Professional & business services,128796.0
+06001,2024,Education & health,140666.0
+06001,2024,Leisure & hospitality,69998.0
+06001,2024,Other services,29323.0
+06003,2019,Construction,
+06003,2019,Manufacturing,
+06003,2019,"Trade, transport & utilities",24.0
+06003,2019,Information,
+06003,2019,Financial activities,37.0
+06003,2019,Professional & business services,42.0
+06003,2019,Education & health,32.0
+06003,2019,Leisure & hospitality,331.0
+06003,2019,Other services,
+06003,2024,Construction,
+06003,2024,Manufacturing,
+06003,2024,"Trade, transport & utilities",29.0
+06003,2024,Information,
+06003,2024,Financial activities,
+06003,2024,Professional & business services,43.0
+06003,2024,Education & health,
+06003,2024,Leisure & hospitality,571.0
+06003,2024,Other services,
+06005,2019,Natural resources & mining,544.0
+06005,2019,Construction,416.0
+06005,2019,Manufacturing,735.0
+06005,2019,"Trade, transport & utilities",1758.0
+06005,2019,Information,147.0
+06005,2019,Financial activities,262.0
+06005,2019,Professional & business services,516.0
+06005,2019,Education & health,1691.0
+06005,2019,Leisure & hospitality,1237.0
+06005,2019,Other services,236.0
+06005,2024,Natural resources & mining,565.0
+06005,2024,Construction,497.0
+06005,2024,Manufacturing,770.0
+06005,2024,"Trade, transport & utilities",1726.0
+06005,2024,Information,156.0
+06005,2024,Financial activities,259.0
+06005,2024,Professional & business services,587.0
+06005,2024,Education & health,1646.0
+06005,2024,Leisure & hospitality,1223.0
+06005,2024,Other services,327.0
+06007,2019,Natural resources & mining,3011.0
+06007,2019,Construction,4301.0
+06007,2019,Manufacturing,4086.0
+06007,2019,"Trade, transport & utilities",14400.0
+06007,2019,Information,817.0
+06007,2019,Financial activities,3133.0
+06007,2019,Professional & business services,5800.0
+06007,2019,Education & health,18191.0
+06007,2019,Leisure & hospitality,9074.0
+06007,2019,Other services,3607.0
+06007,2024,Natural resources & mining,2817.0
+06007,2024,Construction,3918.0
+06007,2024,Manufacturing,3734.0
+06007,2024,"Trade, transport & utilities",13149.0
+06007,2024,Information,564.0
+06007,2024,Financial activities,2465.0
+06007,2024,Professional & business services,5136.0
+06007,2024,Education & health,19767.0
+06007,2024,Leisure & hospitality,8231.0
+06007,2024,Other services,3571.0
+06009,2019,Natural resources & mining,303.0
+06009,2019,Construction,867.0
+06009,2019,Manufacturing,357.0
+06009,2019,"Trade, transport & utilities",1657.0
+06009,2019,Information,93.0
+06009,2019,Financial activities,217.0
+06009,2019,Professional & business services,585.0
+06009,2019,Education & health,1121.0
+06009,2019,Leisure & hospitality,1489.0
+06009,2019,Other services,359.0
+06009,2024,Natural resources & mining,137.0
+06009,2024,Construction,973.0
+06009,2024,Manufacturing,305.0
+06009,2024,"Trade, transport & utilities",1745.0
+06009,2024,Information,77.0
+06009,2024,Financial activities,174.0
+06009,2024,Professional & business services,864.0
+06009,2024,Education & health,1395.0
+06009,2024,Leisure & hospitality,1304.0
+06009,2024,Other services,345.0
+06011,2019,Natural resources & mining,3113.0
+06011,2019,Construction,174.0
+06011,2019,Manufacturing,1316.0
+06011,2019,"Trade, transport & utilities",1402.0
+06011,2019,Information,11.0
+06011,2019,Financial activities,143.0
+06011,2019,Professional & business services,169.0
+06011,2019,Education & health,456.0
+06011,2019,Leisure & hospitality,559.0
+06011,2019,Other services,90.0
+06011,2024,Natural resources & mining,2359.0
+06011,2024,Construction,124.0
+06011,2024,Manufacturing,979.0
+06011,2024,"Trade, transport & utilities",1652.0
+06011,2024,Information,
+06011,2024,Financial activities,131.0
+06011,2024,Professional & business services,356.0
+06011,2024,Education & health,816.0
+06011,2024,Leisure & hospitality,577.0
+06011,2024,Other services,
+06013,2019,Natural resources & mining,835.0
+06013,2019,Construction,25970.0
+06013,2019,Manufacturing,15970.0
+06013,2019,"Trade, transport & utilities",61579.0
+06013,2019,Information,7072.0
+06013,2019,Financial activities,27011.0
+06013,2019,Professional & business services,56590.0
+06013,2019,Education & health,70823.0
+06013,2019,Leisure & hospitality,42964.0
+06013,2019,Other services,13124.0
+06013,2024,Natural resources & mining,918.0
+06013,2024,Construction,27400.0
+06013,2024,Manufacturing,13307.0
+06013,2024,"Trade, transport & utilities",63406.0
+06013,2024,Information,5329.0
+06013,2024,Financial activities,22808.0
+06013,2024,Professional & business services,53282.0
+06013,2024,Education & health,84153.0
+06013,2024,Leisure & hospitality,40726.0
+06013,2024,Other services,13077.0
+06015,2019,Natural resources & mining,328.0
+06015,2019,Construction,174.0
+06015,2019,Manufacturing,153.0
+06015,2019,"Trade, transport & utilities",989.0
+06015,2019,Information,65.0
+06015,2019,Financial activities,166.0
+06015,2019,Professional & business services,168.0
+06015,2019,Education & health,1539.0
+06015,2019,Leisure & hospitality,949.0
+06015,2019,Other services,76.0
+06015,2024,Natural resources & mining,301.0
+06015,2024,Construction,228.0
+06015,2024,Manufacturing,171.0
+06015,2024,"Trade, transport & utilities",1136.0
+06015,2024,Information,63.0
+06015,2024,Financial activities,138.0
+06015,2024,Professional & business services,172.0
+06015,2024,Education & health,1666.0
+06015,2024,Leisure & hospitality,749.0
+06015,2024,Other services,90.0
+06017,2019,Natural resources & mining,452.0
+06017,2019,Construction,6239.0
+06017,2019,Manufacturing,2521.0
+06017,2019,"Trade, transport & utilities",7880.0
+06017,2019,Information,581.0
+06017,2019,Financial activities,3499.0
+06017,2019,Professional & business services,6415.0
+06017,2019,Education & health,8227.0
+06017,2019,Leisure & hospitality,9509.0
+06017,2019,Other services,1841.0
+06017,2024,Natural resources & mining,495.0
+06017,2024,Construction,6120.0
+06017,2024,Manufacturing,2726.0
+06017,2024,"Trade, transport & utilities",8199.0
+06017,2024,Information,480.0
+06017,2024,Financial activities,3292.0
+06017,2024,Professional & business services,6104.0
+06017,2024,Education & health,8675.0
+06017,2024,Leisure & hospitality,9577.0
+06017,2024,Other services,2042.0
+06019,2019,Natural resources & mining,44305.0
+06019,2019,Construction,18937.0
+06019,2019,Manufacturing,26003.0
+06019,2019,"Trade, transport & utilities",69638.0
+06019,2019,Information,
+06019,2019,Financial activities,14384.0
+06019,2019,Professional & business services,33877.0
+06019,2019,Education & health,70379.0
+06019,2019,Leisure & hospitality,35507.0
+06019,2019,Other services,
+06019,2024,Natural resources & mining,42212.0
+06019,2024,Construction,22697.0
+06019,2024,Manufacturing,26218.0
+06019,2024,"Trade, transport & utilities",75407.0
+06019,2024,Information,2456.0
+06019,2024,Financial activities,11706.0
+06019,2024,Professional & business services,32869.0
+06019,2024,Education & health,85483.0
+06019,2024,Leisure & hospitality,37415.0
+06019,2024,Other services,13493.0
+06021,2019,Natural resources & mining,2444.0
+06021,2019,Construction,335.0
+06021,2019,Manufacturing,748.0
+06021,2019,"Trade, transport & utilities",1711.0
+06021,2019,Information,3.0
+06021,2019,Financial activities,153.0
+06021,2019,Professional & business services,226.0
+06021,2019,Education & health,888.0
+06021,2019,Leisure & hospitality,760.0
+06021,2019,Other services,147.0
+06021,2024,Natural resources & mining,2318.0
+06021,2024,Construction,258.0
+06021,2024,Manufacturing,736.0
+06021,2024,"Trade, transport & utilities",1839.0
+06021,2024,Information,13.0
+06021,2024,Financial activities,153.0
+06021,2024,Professional & business services,238.0
+06021,2024,Education & health,1038.0
+06021,2024,Leisure & hospitality,790.0
+06021,2024,Other services,133.0
+06023,2019,Natural resources & mining,1403.0
+06023,2019,Construction,2161.0
+06023,2019,Manufacturing,2202.0
+06023,2019,"Trade, transport & utilities",9283.0
+06023,2019,Information,391.0
+06023,2019,Financial activities,1807.0
+06023,2019,Professional & business services,3632.0
+06023,2019,Education & health,9214.0
+06023,2019,Leisure & hospitality,5632.0
+06023,2019,Other services,1946.0
+06023,2024,Natural resources & mining,1116.0
+06023,2024,Construction,2602.0
+06023,2024,Manufacturing,2193.0
+06023,2024,"Trade, transport & utilities",8187.0
+06023,2024,Information,339.0
+06023,2024,Financial activities,1655.0
+06023,2024,Professional & business services,2971.0
+06023,2024,Education & health,11267.0
+06023,2024,Leisure & hospitality,5239.0
+06023,2024,Other services,2175.0
+06025,2019,Natural resources & mining,11115.0
+06025,2019,Construction,1544.0
+06025,2019,Manufacturing,1616.0
+06025,2019,"Trade, transport & utilities",12128.0
+06025,2019,Information,269.0
+06025,2019,Financial activities,1230.0
+06025,2019,Professional & business services,2496.0
+06025,2019,Education & health,9026.0
+06025,2019,Leisure & hospitality,4375.0
+06025,2019,Other services,931.0
+06025,2024,Natural resources & mining,8969.0
+06025,2024,Construction,1719.0
+06025,2024,Manufacturing,2197.0
+06025,2024,"Trade, transport & utilities",12464.0
+06025,2024,Information,212.0
+06025,2024,Financial activities,1167.0
+06025,2024,Professional & business services,3224.0
+06025,2024,Education & health,11299.0
+06025,2024,Leisure & hospitality,4404.0
+06025,2024,Other services,1013.0
+06027,2019,Natural resources & mining,53.0
+06027,2019,Construction,225.0
+06027,2019,Manufacturing,319.0
+06027,2019,"Trade, transport & utilities",1227.0
+06027,2019,Information,46.0
+06027,2019,Financial activities,160.0
+06027,2019,Professional & business services,203.0
+06027,2019,Education & health,435.0
+06027,2019,Leisure & hospitality,1680.0
+06027,2019,Other services,231.0
+06027,2024,Natural resources & mining,56.0
+06027,2024,Construction,264.0
+06027,2024,Manufacturing,331.0
+06027,2024,"Trade, transport & utilities",1146.0
+06027,2024,Information,40.0
+06027,2024,Financial activities,126.0
+06027,2024,Professional & business services,308.0
+06027,2024,Education & health,569.0
+06027,2024,Leisure & hospitality,1543.0
+06027,2024,Other services,161.0
+06029,2019,Natural resources & mining,71516.0
+06029,2019,Construction,16286.0
+06029,2019,Manufacturing,12817.0
+06029,2019,"Trade, transport & utilities",52110.0
+06029,2019,Information,1898.0
+06029,2019,Financial activities,7551.0
+06029,2019,Professional & business services,28814.0
+06029,2019,Education & health,39735.0
+06029,2019,Leisure & hospitality,27488.0
+06029,2019,Other services,7339.0
+06029,2024,Natural resources & mining,64435.0
+06029,2024,Construction,15984.0
+06029,2024,Manufacturing,13261.0
+06029,2024,"Trade, transport & utilities",59890.0
+06029,2024,Information,1652.0
+06029,2024,Financial activities,7860.0
+06029,2024,Professional & business services,25978.0
+06029,2024,Education & health,49421.0
+06029,2024,Leisure & hospitality,29652.0
+06029,2024,Other services,7799.0
+06031,2019,Natural resources & mining,7513.0
+06031,2019,Construction,972.0
+06031,2019,Manufacturing,4900.0
+06031,2019,"Trade, transport & utilities",7078.0
+06031,2019,Information,139.0
+06031,2019,Financial activities,909.0
+06031,2019,Professional & business services,1220.0
+06031,2019,Education & health,6786.0
+06031,2019,Leisure & hospitality,3593.0
+06031,2019,Other services,553.0
+06031,2024,Natural resources & mining,7797.0
+06031,2024,Construction,1160.0
+06031,2024,Manufacturing,4646.0
+06031,2024,"Trade, transport & utilities",6376.0
+06031,2024,Information,171.0
+06031,2024,Financial activities,755.0
+06031,2024,Professional & business services,1959.0
+06031,2024,Education & health,7545.0
+06031,2024,Leisure & hospitality,4077.0
+06031,2024,Other services,694.0
+06033,2019,Natural resources & mining,1105.0
+06033,2019,Construction,783.0
+06033,2019,Manufacturing,375.0
+06033,2019,"Trade, transport & utilities",2944.0
+06033,2019,Information,95.0
+06033,2019,Financial activities,353.0
+06033,2019,Professional & business services,610.0
+06033,2019,Education & health,4825.0
+06033,2019,Leisure & hospitality,1190.0
+06033,2019,Other services,289.0
+06033,2024,Natural resources & mining,960.0
+06033,2024,Construction,874.0
+06033,2024,Manufacturing,344.0
+06033,2024,"Trade, transport & utilities",3104.0
+06033,2024,Information,70.0
+06033,2024,Financial activities,337.0
+06033,2024,Professional & business services,737.0
+06033,2024,Education & health,5244.0
+06033,2024,Leisure & hospitality,1152.0
+06033,2024,Other services,351.0
+06035,2019,Natural resources & mining,789.0
+06035,2019,Construction,163.0
+06035,2019,Manufacturing,7.0
+06035,2019,"Trade, transport & utilities",1023.0
+06035,2019,Information,93.0
+06035,2019,Financial activities,134.0
+06035,2019,Professional & business services,209.0
+06035,2019,Education & health,846.0
+06035,2019,Leisure & hospitality,574.0
+06035,2019,Other services,129.0
+06035,2024,Natural resources & mining,390.0
+06035,2024,Construction,
+06035,2024,Manufacturing,
+06035,2024,"Trade, transport & utilities",1203.0
+06035,2024,Information,48.0
+06035,2024,Financial activities,106.0
+06035,2024,Professional & business services,279.0
+06035,2024,Education & health,1094.0
+06035,2024,Leisure & hospitality,483.0
+06035,2024,Other services,148.0
+06037,2019,Natural resources & mining,6278.0
+06037,2019,Construction,149695.0
+06037,2019,Manufacturing,338308.0
+06037,2019,"Trade, transport & utilities",842466.0
+06037,2019,Information,206077.0
+06037,2019,Financial activities,223192.0
+06037,2019,Professional & business services,638903.0
+06037,2019,Education & health,830724.0
+06037,2019,Leisure & hospitality,545711.0
+06037,2019,Other services,152877.0
+06037,2024,Natural resources & mining,6322.0
+06037,2024,Construction,151121.0
+06037,2024,Manufacturing,311242.0
+06037,2024,"Trade, transport & utilities",801245.0
+06037,2024,Information,187309.0
+06037,2024,Financial activities,206328.0
+06037,2024,Professional & business services,640689.0
+06037,2024,Education & health,941809.0
+06037,2024,Leisure & hospitality,535197.0
+06037,2024,Other services,152369.0
+06039,2019,Natural resources & mining,12599.0
+06039,2019,Construction,1825.0
+06039,2019,Manufacturing,3424.0
+06039,2019,"Trade, transport & utilities",5709.0
+06039,2019,Information,319.0
+06039,2019,Financial activities,755.0
+06039,2019,Professional & business services,2237.0
+06039,2019,Education & health,8600.0
+06039,2019,Leisure & hospitality,3731.0
+06039,2019,Other services,896.0
+06039,2024,Natural resources & mining,12743.0
+06039,2024,Construction,2324.0
+06039,2024,Manufacturing,3437.0
+06039,2024,"Trade, transport & utilities",6450.0
+06039,2024,Information,270.0
+06039,2024,Financial activities,764.0
+06039,2024,Professional & business services,3224.0
+06039,2024,Education & health,9397.0
+06039,2024,Leisure & hospitality,4377.0
+06039,2024,Other services,1029.0
+06041,2019,Natural resources & mining,358.0
+06041,2019,Construction,7703.0
+06041,2019,Manufacturing,5242.0
+06041,2019,"Trade, transport & utilities",18345.0
+06041,2019,Information,2577.0
+06041,2019,Financial activities,5498.0
+06041,2019,Professional & business services,18237.0
+06041,2019,Education & health,20974.0
+06041,2019,Leisure & hospitality,15991.0
+06041,2019,Other services,6128.0
+06041,2024,Natural resources & mining,378.0
+06041,2024,Construction,7453.0
+06041,2024,Manufacturing,4081.0
+06041,2024,"Trade, transport & utilities",16790.0
+06041,2024,Information,2775.0
+06041,2024,Financial activities,4953.0
+06041,2024,Professional & business services,17072.0
+06041,2024,Education & health,21291.0
+06041,2024,Leisure & hospitality,14504.0
+06041,2024,Other services,6235.0
+06043,2019,Natural resources & mining,42.0
+06043,2019,Construction,195.0
+06043,2019,Manufacturing,84.0
+06043,2019,"Trade, transport & utilities",439.0
+06043,2019,Information,
+06043,2019,Financial activities,
+06043,2019,Professional & business services,197.0
+06043,2019,Education & health,433.0
+06043,2019,Leisure & hospitality,1834.0
+06043,2019,Other services,192.0
+06043,2024,Natural resources & mining,59.0
+06043,2024,Construction,223.0
+06043,2024,Manufacturing,92.0
+06043,2024,"Trade, transport & utilities",398.0
+06043,2024,Information,14.0
+06043,2024,Financial activities,88.0
+06043,2024,Professional & business services,166.0
+06043,2024,Education & health,455.0
+06043,2024,Leisure & hospitality,1994.0
+06043,2024,Other services,209.0
+06045,2019,Natural resources & mining,1748.0
+06045,2019,Construction,1400.0
+06045,2019,Manufacturing,2308.0
+06045,2019,"Trade, transport & utilities",6251.0
+06045,2019,Information,
+06045,2019,Financial activities,1052.0
+06045,2019,Professional & business services,1872.0
+06045,2019,Education & health,5823.0
+06045,2019,Leisure & hospitality,4361.0
+06045,2019,Other services,
+06045,2024,Natural resources & mining,1848.0
+06045,2024,Construction,1473.0
+06045,2024,Manufacturing,2239.0
+06045,2024,"Trade, transport & utilities",5584.0
+06045,2024,Information,183.0
+06045,2024,Financial activities,930.0
+06045,2024,Professional & business services,1908.0
+06045,2024,Education & health,6245.0
+06045,2024,Leisure & hospitality,4047.0
+06045,2024,Other services,686.0
+06047,2019,Natural resources & mining,13594.0
+06047,2019,Construction,2635.0
+06047,2019,Manufacturing,9981.0
+06047,2019,"Trade, transport & utilities",13754.0
+06047,2019,Information,280.0
+06047,2019,Financial activities,1867.0
+06047,2019,Professional & business services,4347.0
+06047,2019,Education & health,10041.0
+06047,2019,Leisure & hospitality,6045.0
+06047,2019,Other services,1275.0
+06047,2024,Natural resources & mining,13400.0
+06047,2024,Construction,3358.0
+06047,2024,Manufacturing,9221.0
+06047,2024,"Trade, transport & utilities",13655.0
+06047,2024,Information,269.0
+06047,2024,Financial activities,1685.0
+06047,2024,Professional & business services,3550.0
+06047,2024,Education & health,12142.0
+06047,2024,Leisure & hospitality,6849.0
+06047,2024,Other services,2160.0
+06049,2019,Natural resources & mining,399.0
+06049,2019,Construction,73.0
+06049,2019,Manufacturing,14.0
+06049,2019,"Trade, transport & utilities",308.0
+06049,2019,Information,13.0
+06049,2019,Financial activities,38.0
+06049,2019,Professional & business services,100.0
+06049,2019,Education & health,295.0
+06049,2019,Leisure & hospitality,169.0
+06049,2019,Other services,84.0
+06049,2024,Natural resources & mining,336.0
+06049,2024,Construction,74.0
+06049,2024,Manufacturing,9.0
+06049,2024,"Trade, transport & utilities",321.0
+06049,2024,Information,
+06049,2024,Financial activities,
+06049,2024,Professional & business services,229.0
+06049,2024,Education & health,338.0
+06049,2024,Leisure & hospitality,204.0
+06049,2024,Other services,112.0
+06051,2019,Natural resources & mining,38.0
+06051,2019,Construction,364.0
+06051,2019,Manufacturing,125.0
+06051,2019,"Trade, transport & utilities",622.0
+06051,2019,Information,20.0
+06051,2019,Financial activities,418.0
+06051,2019,Professional & business services,310.0
+06051,2019,Education & health,93.0
+06051,2019,Leisure & hospitality,3693.0
+06051,2019,Other services,249.0
+06051,2024,Natural resources & mining,63.0
+06051,2024,Construction,477.0
+06051,2024,Manufacturing,146.0
+06051,2024,"Trade, transport & utilities",607.0
+06051,2024,Information,34.0
+06051,2024,Financial activities,398.0
+06051,2024,Professional & business services,360.0
+06051,2024,Education & health,128.0
+06051,2024,Leisure & hospitality,3920.0
+06051,2024,Other services,206.0
+06053,2019,Natural resources & mining,55063.0
+06053,2019,Construction,6530.0
+06053,2019,Manufacturing,5301.0
+06053,2019,"Trade, transport & utilities",26513.0
+06053,2019,Information,997.0
+06053,2019,Financial activities,4363.0
+06053,2019,Professional & business services,14679.0
+06053,2019,Education & health,19900.0
+06053,2019,Leisure & hospitality,26040.0
+06053,2019,Other services,5066.0
+06053,2024,Natural resources & mining,55740.0
+06053,2024,Construction,7563.0
+06053,2024,Manufacturing,4682.0
+06053,2024,"Trade, transport & utilities",25328.0
+06053,2024,Information,853.0
+06053,2024,Financial activities,4096.0
+06053,2024,Professional & business services,13222.0
+06053,2024,Education & health,22526.0
+06053,2024,Leisure & hospitality,25572.0
+06053,2024,Other services,5566.0
+06055,2019,Natural resources & mining,5185.0
+06055,2019,Construction,4699.0
+06055,2019,Manufacturing,13667.0
+06055,2019,"Trade, transport & utilities",10235.0
+06055,2019,Information,322.0
+06055,2019,Financial activities,2217.0
+06055,2019,Professional & business services,7203.0
+06055,2019,Education & health,9745.0
+06055,2019,Leisure & hospitality,13745.0
+06055,2019,Other services,2099.0
+06055,2024,Natural resources & mining,6258.0
+06055,2024,Construction,4172.0
+06055,2024,Manufacturing,14988.0
+06055,2024,"Trade, transport & utilities",9943.0
+06055,2024,Information,283.0
+06055,2024,Financial activities,2070.0
+06055,2024,Professional & business services,6858.0
+06055,2024,Education & health,10268.0
+06055,2024,Leisure & hospitality,13223.0
+06055,2024,Other services,2163.0
+06057,2019,Natural resources & mining,231.0
+06057,2019,Construction,2958.0
+06057,2019,Manufacturing,1329.0
+06057,2019,"Trade, transport & utilities",4879.0
+06057,2019,Information,271.0
+06057,2019,Financial activities,1329.0
+06057,2019,Professional & business services,2457.0
+06057,2019,Education & health,5287.0
+06057,2019,Leisure & hospitality,5378.0
+06057,2019,Other services,1909.0
+06057,2024,Natural resources & mining,283.0
+06057,2024,Construction,3608.0
+06057,2024,Manufacturing,1272.0
+06057,2024,"Trade, transport & utilities",5248.0
+06057,2024,Information,286.0
+06057,2024,Financial activities,1177.0
+06057,2024,Professional & business services,3026.0
+06057,2024,Education & health,5801.0
+06057,2024,Leisure & hospitality,5513.0
+06057,2024,Other services,2169.0
+06059,2019,Natural resources & mining,2311.0
+06059,2019,Construction,106442.0
+06059,2019,Manufacturing,159553.0
+06059,2019,"Trade, transport & utilities",258258.0
+06059,2019,Information,25767.0
+06059,2019,Financial activities,116997.0
+06059,2019,Professional & business services,325408.0
+06059,2019,Education & health,227857.0
+06059,2019,Leisure & hospitality,227945.0
+06059,2019,Other services,48135.0
+06059,2024,Natural resources & mining,2108.0
+06059,2024,Construction,105302.0
+06059,2024,Manufacturing,153972.0
+06059,2024,"Trade, transport & utilities",257924.0
+06059,2024,Information,21292.0
+06059,2024,Financial activities,102208.0
+06059,2024,Professional & business services,310060.0
+06059,2024,Education & health,263923.0
+06059,2024,Leisure & hospitality,233455.0
+06059,2024,Other services,51931.0
+06061,2019,Natural resources & mining,479.0
+06061,2019,Construction,17263.0
+06061,2019,Manufacturing,5659.0
+06061,2019,"Trade, transport & utilities",31947.0
+06061,2019,Information,2426.0
+06061,2019,Financial activities,13117.0
+06061,2019,Professional & business services,22789.0
+06061,2019,Education & health,28856.0
+06061,2019,Leisure & hospitality,24178.0
+06061,2019,Other services,6363.0
+06061,2024,Natural resources & mining,459.0
+06061,2024,Construction,19262.0
+06061,2024,Manufacturing,7078.0
+06061,2024,"Trade, transport & utilities",31009.0
+06061,2024,Information,1940.0
+06061,2024,Financial activities,11900.0
+06061,2024,Professional & business services,22942.0
+06061,2024,Education & health,36275.0
+06061,2024,Leisure & hospitality,26990.0
+06061,2024,Other services,7179.0
+06063,2019,Natural resources & mining,80.0
+06063,2019,Construction,329.0
+06063,2019,Manufacturing,521.0
+06063,2019,"Trade, transport & utilities",880.0
+06063,2019,Information,63.0
+06063,2019,Financial activities,159.0
+06063,2019,Professional & business services,332.0
+06063,2019,Education & health,581.0
+06063,2019,Leisure & hospitality,968.0
+06063,2019,Other services,247.0
+06063,2024,Natural resources & mining,131.0
+06063,2024,Construction,435.0
+06063,2024,Manufacturing,473.0
+06063,2024,"Trade, transport & utilities",924.0
+06063,2024,Information,32.0
+06063,2024,Financial activities,174.0
+06063,2024,Professional & business services,384.0
+06063,2024,Education & health,628.0
+06063,2024,Leisure & hospitality,856.0
+06063,2024,Other services,291.0
+06065,2019,Natural resources & mining,13377.0
+06065,2019,Construction,68125.0
+06065,2019,Manufacturing,45160.0
+06065,2019,"Trade, transport & utilities",168509.0
+06065,2019,Information,6498.0
+06065,2019,Financial activities,21579.0
+06065,2019,Professional & business services,74305.0
+06065,2019,Education & health,112477.0
+06065,2019,Leisure & hospitality,97712.0
+06065,2019,Other services,20730.0
+06065,2024,Natural resources & mining,11546.0
+06065,2024,Construction,74216.0
+06065,2024,Manufacturing,44356.0
+06065,2024,"Trade, transport & utilities",196462.0
+06065,2024,Information,5656.0
+06065,2024,Financial activities,21155.0
+06065,2024,Professional & business services,76842.0
+06065,2024,Education & health,142136.0
+06065,2024,Leisure & hospitality,104949.0
+06065,2024,Other services,23865.0
+06067,2019,Natural resources & mining,2660.0
+06067,2019,Construction,41393.0
+06067,2019,Manufacturing,21391.0
+06067,2019,"Trade, transport & utilities",98355.0
+06067,2019,Information,7926.0
+06067,2019,Financial activities,32901.0
+06067,2019,Professional & business services,96666.0
+06067,2019,Education & health,114041.0
+06067,2019,Leisure & hospitality,67236.0
+06067,2019,Other services,21943.0
+06067,2024,Natural resources & mining,3303.0
+06067,2024,Construction,45496.0
+06067,2024,Manufacturing,23052.0
+06067,2024,"Trade, transport & utilities",103888.0
+06067,2024,Information,5936.0
+06067,2024,Financial activities,28278.0
+06067,2024,Professional & business services,94703.0
+06067,2024,Education & health,133874.0
+06067,2024,Leisure & hospitality,66799.0
+06067,2024,Other services,24207.0
+06069,2019,Natural resources & mining,2372.0
+06069,2019,Construction,1617.0
+06069,2019,Manufacturing,3154.0
+06069,2019,"Trade, transport & utilities",2158.0
+06069,2019,Information,69.0
+06069,2019,Financial activities,352.0
+06069,2019,Professional & business services,1199.0
+06069,2019,Education & health,1364.0
+06069,2019,Leisure & hospitality,1600.0
+06069,2019,Other services,433.0
+06069,2024,Natural resources & mining,1845.0
+06069,2024,Construction,1615.0
+06069,2024,Manufacturing,2967.0
+06069,2024,"Trade, transport & utilities",2412.0
+06069,2024,Information,58.0
+06069,2024,Financial activities,348.0
+06069,2024,Professional & business services,1289.0
+06069,2024,Education & health,1609.0
+06069,2024,Leisure & hospitality,1712.0
+06069,2024,Other services,494.0
+06071,2019,Natural resources & mining,3234.0
+06071,2019,Construction,38604.0
+06071,2019,Manufacturing,55824.0
+06071,2019,"Trade, transport & utilities",220464.0
+06071,2019,Information,4932.0
+06071,2019,Financial activities,22867.0
+06071,2019,Professional & business services,82445.0
+06071,2019,Education & health,123219.0
+06071,2019,Leisure & hospitality,77959.0
+06071,2019,Other services,19688.0
+06071,2024,Natural resources & mining,3459.0
+06071,2024,Construction,40959.0
+06071,2024,Manufacturing,50339.0
+06071,2024,"Trade, transport & utilities",253453.0
+06071,2024,Information,6916.0
+06071,2024,Financial activities,22576.0
+06071,2024,Professional & business services,81012.0
+06071,2024,Education & health,146881.0
+06071,2024,Leisure & hospitality,81556.0
+06071,2024,Other services,22684.0
+06073,2019,Natural resources & mining,10069.0
+06073,2019,Construction,83649.0
+06073,2019,Manufacturing,115014.0
+06073,2019,"Trade, transport & utilities",223603.0
+06073,2019,Information,23288.0
+06073,2019,Financial activities,76266.0
+06073,2019,Professional & business services,253534.0
+06073,2019,Education & health,211228.0
+06073,2019,Leisure & hospitality,202200.0
+06073,2019,Other services,53259.0
+06073,2024,Natural resources & mining,9398.0
+06073,2024,Construction,89940.0
+06073,2024,Manufacturing,111940.0
+06073,2024,"Trade, transport & utilities",220844.0
+06073,2024,Information,19962.0
+06073,2024,Financial activities,70308.0
+06073,2024,Professional & business services,260677.0
+06073,2024,Education & health,250497.0
+06073,2024,Leisure & hospitality,201989.0
+06073,2024,Other services,55358.0
+06075,2019,Natural resources & mining,216.0
+06075,2019,Construction,24045.0
+06075,2019,Manufacturing,13593.0
+06075,2019,"Trade, transport & utilities",83506.0
+06075,2019,Information,51239.0
+06075,2019,Financial activities,61713.0
+06075,2019,Professional & business services,201150.0
+06075,2019,Education & health,92131.0
+06075,2019,Leisure & hospitality,101588.0
+06075,2019,Other services,29967.0
+06075,2024,Natural resources & mining,200.0
+06075,2024,Construction,21737.0
+06075,2024,Manufacturing,10645.0
+06075,2024,"Trade, transport & utilities",63000.0
+06075,2024,Information,59506.0
+06075,2024,Financial activities,52732.0
+06075,2024,Professional & business services,181921.0
+06075,2024,Education & health,99312.0
+06075,2024,Leisure & hospitality,80802.0
+06075,2024,Other services,27533.0
+06077,2019,Natural resources & mining,15385.0
+06077,2019,Construction,13067.0
+06077,2019,Manufacturing,19393.0
+06077,2019,"Trade, transport & utilities",69560.0
+06077,2019,Information,1614.0
+06077,2019,Financial activities,7892.0
+06077,2019,Professional & business services,20044.0
+06077,2019,Education & health,37935.0
+06077,2019,Leisure & hospitality,22660.0
+06077,2019,Other services,6869.0
+06077,2024,Natural resources & mining,14226.0
+06077,2024,Construction,14597.0
+06077,2024,Manufacturing,23339.0
+06077,2024,"Trade, transport & utilities",85721.0
+06077,2024,Information,956.0
+06077,2024,Financial activities,7614.0
+06077,2024,Professional & business services,22456.0
+06077,2024,Education & health,42395.0
+06077,2024,Leisure & hospitality,24218.0
+06077,2024,Other services,7470.0
+06079,2019,Natural resources & mining,5023.0
+06079,2019,Construction,8147.0
+06079,2019,Manufacturing,7851.0
+06079,2019,"Trade, transport & utilities",20561.0
+06079,2019,Information,1252.0
+06079,2019,Financial activities,3812.0
+06079,2019,Professional & business services,11093.0
+06079,2019,Education & health,17355.0
+06079,2019,Leisure & hospitality,19860.0
+06079,2019,Other services,3781.0
+06079,2024,Natural resources & mining,5762.0
+06079,2024,Construction,8820.0
+06079,2024,Manufacturing,8323.0
+06079,2024,"Trade, transport & utilities",19757.0
+06079,2024,Information,1096.0
+06079,2024,Financial activities,3708.0
+06079,2024,Professional & business services,10571.0
+06079,2024,Education & health,17760.0
+06079,2024,Leisure & hospitality,20612.0
+06079,2024,Other services,3831.0
+06081,2019,Natural resources & mining,1413.0
+06081,2019,Construction,20304.0
+06081,2019,Manufacturing,25628.0
+06081,2019,"Trade, transport & utilities",70567.0
+06081,2019,Information,45427.0
+06081,2019,Financial activities,23900.0
+06081,2019,Professional & business services,85313.0
+06081,2019,Education & health,51152.0
+06081,2019,Leisure & hospitality,45744.0
+06081,2019,Other services,14905.0
+06081,2024,Natural resources & mining,1388.0
+06081,2024,Construction,16352.0
+06081,2024,Manufacturing,20595.0
+06081,2024,"Trade, transport & utilities",67735.0
+06081,2024,Information,43524.0
+06081,2024,Financial activities,22626.0
+06081,2024,Professional & business services,97544.0
+06081,2024,Education & health,59063.0
+06081,2024,Leisure & hospitality,42850.0
+06081,2024,Other services,14094.0
+06083,2019,Natural resources & mining,25096.0
+06083,2019,Construction,8860.0
+06083,2019,Manufacturing,12912.0
+06083,2019,"Trade, transport & utilities",27094.0
+06083,2019,Information,3974.0
+06083,2019,Financial activities,6815.0
+06083,2019,Professional & business services,23507.0
+06083,2019,Education & health,28170.0
+06083,2019,Leisure & hospitality,28520.0
+06083,2019,Other services,6227.0
+06083,2024,Natural resources & mining,30217.0
+06083,2024,Construction,10344.0
+06083,2024,Manufacturing,12476.0
+06083,2024,"Trade, transport & utilities",26526.0
+06083,2024,Information,3791.0
+06083,2024,Financial activities,6885.0
+06083,2024,Professional & business services,24486.0
+06083,2024,Education & health,31268.0
+06083,2024,Leisure & hospitality,28250.0
+06083,2024,Other services,6710.0
+06085,2019,Natural resources & mining,3419.0
+06085,2019,Construction,51320.0
+06085,2019,Manufacturing,168650.0
+06085,2019,"Trade, transport & utilities",129459.0
+06085,2019,Information,99794.0
+06085,2019,Financial activities,37311.0
+06085,2019,Professional & business services,238844.0
+06085,2019,Education & health,164470.0
+06085,2019,Leisure & hospitality,105530.0
+06085,2019,Other services,27915.0
+06085,2024,Natural resources & mining,3190.0
+06085,2024,Construction,51277.0
+06085,2024,Manufacturing,122683.0
+06085,2024,"Trade, transport & utilities",113932.0
+06085,2024,Information,92985.0
+06085,2024,Financial activities,36021.0
+06085,2024,Professional & business services,277116.0
+06085,2024,Education & health,195270.0
+06085,2024,Leisure & hospitality,101091.0
+06085,2024,Other services,26004.0
+06087,2019,Natural resources & mining,8188.0
+06087,2019,Construction,4455.0
+06087,2019,Manufacturing,7069.0
+06087,2019,"Trade, transport & utilities",16712.0
+06087,2019,Information,620.0
+06087,2019,Financial activities,3511.0
+06087,2019,Professional & business services,10867.0
+06087,2019,Education & health,17388.0
+06087,2019,Leisure & hospitality,14708.0
+06087,2019,Other services,4618.0
+06087,2024,Natural resources & mining,7464.0
+06087,2024,Construction,5037.0
+06087,2024,Manufacturing,7903.0
+06087,2024,"Trade, transport & utilities",15366.0
+06087,2024,Information,641.0
+06087,2024,Financial activities,3021.0
+06087,2024,Professional & business services,9431.0
+06087,2024,Education & health,18832.0
+06087,2024,Leisure & hospitality,14289.0
+06087,2024,Other services,4017.0
+06089,2019,Natural resources & mining,1251.0
+06089,2019,Construction,3441.0
+06089,2019,Manufacturing,2519.0
+06089,2019,"Trade, transport & utilities",12907.0
+06089,2019,Information,514.0
+06089,2019,Financial activities,2754.0
+06089,2019,Professional & business services,7489.0
+06089,2019,Education & health,14915.0
+06089,2019,Leisure & hospitality,6884.0
+06089,2019,Other services,2070.0
+06089,2024,Natural resources & mining,1309.0
+06089,2024,Construction,4163.0
+06089,2024,Manufacturing,2963.0
+06089,2024,"Trade, transport & utilities",12823.0
+06089,2024,Information,477.0
+06089,2024,Financial activities,3065.0
+06089,2024,Professional & business services,6099.0
+06089,2024,Education & health,16600.0
+06089,2024,Leisure & hospitality,6905.0
+06089,2024,Other services,2420.0
+06091,2019,Natural resources & mining,
+06091,2019,Construction,
+06091,2019,Manufacturing,
+06091,2019,"Trade, transport & utilities",36.0
+06091,2019,Information,
+06091,2019,Financial activities,
+06091,2019,Professional & business services,12.0
+06091,2019,Education & health,69.0
+06091,2019,Leisure & hospitality,61.0
+06091,2019,Other services,6.0
+06091,2024,Natural resources & mining,47.0
+06091,2024,Construction,
+06091,2024,Manufacturing,
+06091,2024,"Trade, transport & utilities",35.0
+06091,2024,Information,
+06091,2024,Financial activities,
+06091,2024,Professional & business services,9.0
+06091,2024,Education & health,75.0
+06091,2024,Leisure & hospitality,97.0
+06091,2024,Other services,
+06093,2019,Natural resources & mining,926.0
+06093,2019,Construction,458.0
+06093,2019,Manufacturing,891.0
+06093,2019,"Trade, transport & utilities",2053.0
+06093,2019,Information,130.0
+06093,2019,Financial activities,302.0
+06093,2019,Professional & business services,688.0
+06093,2019,Education & health,2166.0
+06093,2019,Leisure & hospitality,1706.0
+06093,2019,Other services,383.0
+06093,2024,Natural resources & mining,1212.0
+06093,2024,Construction,622.0
+06093,2024,Manufacturing,758.0
+06093,2024,"Trade, transport & utilities",2009.0
+06093,2024,Information,110.0
+06093,2024,Financial activities,256.0
+06093,2024,Professional & business services,522.0
+06093,2024,Education & health,2346.0
+06093,2024,Leisure & hospitality,1714.0
+06093,2024,Other services,504.0
+06095,2019,Natural resources & mining,1979.0
+06095,2019,Construction,12318.0
+06095,2019,Manufacturing,12469.0
+06095,2019,"Trade, transport & utilities",26790.0
+06095,2019,Information,1122.0
+06095,2019,Financial activities,5111.0
+06095,2019,Professional & business services,10070.0
+06095,2019,Education & health,27885.0
+06095,2019,Leisure & hospitality,16083.0
+06095,2019,Other services,4405.0
+06095,2024,Natural resources & mining,1691.0
+06095,2024,Construction,10987.0
+06095,2024,Manufacturing,11340.0
+06095,2024,"Trade, transport & utilities",28140.0
+06095,2024,Information,912.0
+06095,2024,Financial activities,4771.0
+06095,2024,Professional & business services,10890.0
+06095,2024,Education & health,30380.0
+06095,2024,Leisure & hospitality,15603.0
+06095,2024,Other services,4501.0
+06097,2019,Natural resources & mining,6783.0
+06097,2019,Construction,16499.0
+06097,2019,Manufacturing,23218.0
+06097,2019,"Trade, transport & utilities",35930.0
+06097,2019,Information,2586.0
+06097,2019,Financial activities,8690.0
+06097,2019,Professional & business services,23237.0
+06097,2019,Education & health,35079.0
+06097,2019,Leisure & hospitality,25670.0
+06097,2019,Other services,6887.0
+06097,2024,Natural resources & mining,6346.0
+06097,2024,Construction,16281.0
+06097,2024,Manufacturing,21072.0
+06097,2024,"Trade, transport & utilities",33169.0
+06097,2024,Information,2535.0
+06097,2024,Financial activities,6651.0
+06097,2024,Professional & business services,23710.0
+06097,2024,Education & health,36238.0
+06097,2024,Leisure & hospitality,25454.0
+06097,2024,Other services,7686.0
+06099,2019,Natural resources & mining,14667.0
+06099,2019,Construction,10447.0
+06099,2019,Manufacturing,21532.0
+06099,2019,"Trade, transport & utilities",37490.0
+06099,2019,Information,1007.0
+06099,2019,Financial activities,5255.0
+06099,2019,Professional & business services,15095.0
+06099,2019,Education & health,33740.0
+06099,2019,Leisure & hospitality,19183.0
+06099,2019,Other services,4851.0
+06099,2024,Natural resources & mining,12547.0
+06099,2024,Construction,10990.0
+06099,2024,Manufacturing,22985.0
+06099,2024,"Trade, transport & utilities",38123.0
+06099,2024,Information,729.0
+06099,2024,Financial activities,4741.0
+06099,2024,Professional & business services,13959.0
+06099,2024,Education & health,37352.0
+06099,2024,Leisure & hospitality,20545.0
+06099,2024,Other services,5222.0
+06101,2019,Natural resources & mining,4586.0
+06101,2019,Construction,1529.0
+06101,2019,Manufacturing,1506.0
+06101,2019,"Trade, transport & utilities",7159.0
+06101,2019,Information,173.0
+06101,2019,Financial activities,1156.0
+06101,2019,Professional & business services,2231.0
+06101,2019,Education & health,4963.0
+06101,2019,Leisure & hospitality,3257.0
+06101,2019,Other services,737.0
+06101,2024,Natural resources & mining,3819.0
+06101,2024,Construction,1579.0
+06101,2024,Manufacturing,1387.0
+06101,2024,"Trade, transport & utilities",7910.0
+06101,2024,Information,173.0
+06101,2024,Financial activities,1049.0
+06101,2024,Professional & business services,2094.0
+06101,2024,Education & health,5693.0
+06101,2024,Leisure & hospitality,3365.0
+06101,2024,Other services,795.0
+06103,2019,Natural resources & mining,2050.0
+06103,2019,Construction,819.0
+06103,2019,Manufacturing,1796.0
+06103,2019,"Trade, transport & utilities",4071.0
+06103,2019,Information,87.0
+06103,2019,Financial activities,308.0
+06103,2019,Professional & business services,849.0
+06103,2019,Education & health,3104.0
+06103,2019,Leisure & hospitality,1483.0
+06103,2019,Other services,273.0
+06103,2024,Natural resources & mining,2055.0
+06103,2024,Construction,958.0
+06103,2024,Manufacturing,1789.0
+06103,2024,"Trade, transport & utilities",4169.0
+06103,2024,Information,71.0
+06103,2024,Financial activities,315.0
+06103,2024,Professional & business services,687.0
+06103,2024,Education & health,3497.0
+06103,2024,Leisure & hospitality,1368.0
+06103,2024,Other services,352.0
+06105,2019,Natural resources & mining,38.0
+06105,2019,Construction,66.0
+06105,2019,Manufacturing,196.0
+06105,2019,"Trade, transport & utilities",371.0
+06105,2019,Information,36.0
+06105,2019,Financial activities,43.0
+06105,2019,Professional & business services,127.0
+06105,2019,Education & health,417.0
+06105,2019,Leisure & hospitality,340.0
+06105,2019,Other services,83.0
+06105,2024,Natural resources & mining,55.0
+06105,2024,Construction,113.0
+06105,2024,Manufacturing,181.0
+06105,2024,"Trade, transport & utilities",392.0
+06105,2024,Information,26.0
+06105,2024,Financial activities,44.0
+06105,2024,Professional & business services,95.0
+06105,2024,Education & health,418.0
+06105,2024,Leisure & hospitality,331.0
+06105,2024,Other services,158.0
+06107,2019,Natural resources & mining,38070.0
+06107,2019,Construction,6329.0
+06107,2019,Manufacturing,12842.0
+06107,2019,"Trade, transport & utilities",27522.0
+06107,2019,Information,870.0
+06107,2019,Financial activities,4025.0
+06107,2019,Professional & business services,11261.0
+06107,2019,Education & health,16336.0
+06107,2019,Leisure & hospitality,12072.0
+06107,2019,Other services,3077.0
+06107,2024,Natural resources & mining,36303.0
+06107,2024,Construction,7182.0
+06107,2024,Manufacturing,13156.0
+06107,2024,"Trade, transport & utilities",31051.0
+06107,2024,Information,578.0
+06107,2024,Financial activities,3391.0
+06107,2024,Professional & business services,10836.0
+06107,2024,Education & health,21804.0
+06107,2024,Leisure & hospitality,14004.0
+06107,2024,Other services,3603.0
+06109,2019,Natural resources & mining,209.0
+06109,2019,Construction,896.0
+06109,2019,Manufacturing,831.0
+06109,2019,"Trade, transport & utilities",2744.0
+06109,2019,Information,132.0
+06109,2019,Financial activities,499.0
+06109,2019,Professional & business services,1107.0
+06109,2019,Education & health,2932.0
+06109,2019,Leisure & hospitality,2464.0
+06109,2019,Other services,364.0
+06109,2024,Natural resources & mining,260.0
+06109,2024,Construction,910.0
+06109,2024,Manufacturing,782.0
+06109,2024,"Trade, transport & utilities",2684.0
+06109,2024,Information,119.0
+06109,2024,Financial activities,416.0
+06109,2024,Professional & business services,1193.0
+06109,2024,Education & health,2950.0
+06109,2024,Leisure & hospitality,2615.0
+06109,2024,Other services,392.0
+06111,2019,Natural resources & mining,25549.0
+06111,2019,Construction,17018.0
+06111,2019,Manufacturing,26424.0
+06111,2019,"Trade, transport & utilities",57857.0
+06111,2019,Information,4782.0
+06111,2019,Financial activities,15744.0
+06111,2019,Professional & business services,44609.0
+06111,2019,Education & health,47209.0
+06111,2019,Leisure & hospitality,38541.0
+06111,2019,Other services,8430.0
+06111,2024,Natural resources & mining,25606.0
+06111,2024,Construction,17879.0
+06111,2024,Manufacturing,27385.0
+06111,2024,"Trade, transport & utilities",54621.0
+06111,2024,Information,3465.0
+06111,2024,Financial activities,15003.0
+06111,2024,Professional & business services,42538.0
+06111,2024,Education & health,55614.0
+06111,2024,Leisure & hospitality,38211.0
+06111,2024,Other services,8934.0
+06113,2019,Natural resources & mining,5707.0
+06113,2019,Construction,4374.0
+06113,2019,Manufacturing,6827.0
+06113,2019,"Trade, transport & utilities",21746.0
+06113,2019,Information,854.0
+06113,2019,Financial activities,2543.0
+06113,2019,Professional & business services,9260.0
+06113,2019,Education & health,10771.0
+06113,2019,Leisure & hospitality,8130.0
+06113,2019,Other services,2273.0
+06113,2024,Natural resources & mining,4829.0
+06113,2024,Construction,5208.0
+06113,2024,Manufacturing,6856.0
+06113,2024,"Trade, transport & utilities",22268.0
+06113,2024,Information,739.0
+06113,2024,Financial activities,2299.0
+06113,2024,Professional & business services,8988.0
+06113,2024,Education & health,12156.0
+06113,2024,Leisure & hospitality,8222.0
+06113,2024,Other services,2429.0
+06115,2019,Natural resources & mining,836.0
+06115,2019,Construction,1155.0
+06115,2019,Manufacturing,752.0
+06115,2019,"Trade, transport & utilities",2174.0
+06115,2019,Information,90.0
+06115,2019,Financial activities,284.0
+06115,2019,Professional & business services,951.0
+06115,2019,Education & health,3540.0
+06115,2019,Leisure & hospitality,1478.0
+06115,2019,Other services,211.0
+06115,2024,Natural resources & mining,806.0
+06115,2024,Construction,973.0
+06115,2024,Manufacturing,879.0
+06115,2024,"Trade, transport & utilities",2528.0
+06115,2024,Information,
+06115,2024,Financial activities,
+06115,2024,Professional & business services,1418.0
+06115,2024,Education & health,3976.0
+06115,2024,Leisure & hospitality,1726.0
+06115,2024,Other services,

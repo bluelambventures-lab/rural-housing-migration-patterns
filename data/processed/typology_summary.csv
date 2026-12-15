@@ -1,0 +1,4 @@
+typology,counties,pop_2019,pop_2024,netdom_2015_19,netdom_2020_24,net_people_from_cores_pre,net_people_from_cores_post,net_agi_from_cores_musd_pre,net_agi_from_cores_musd_post,emp_2019,emp_2024,pop_chg_pct,emp_chg_pct
+Rural,21,838236,842317,10419,-9464,4134.75,4811.00,238.72,404.43,276454.00,283969.00,0.49,2.72
+Suburban / small metro,28,14147460,14432891,40098,-107895,97224.75,110790.50,3368.26,6470.82,5192525.00,5483244.00,2.02,5.60
+Urban core,9,24451914,24156055,-679547,-1280538,0.00,0.00,0.00,0.00,11787179.00,11855464.00,-1.21,0.58

@@ -1,0 +1,59 @@
+fips,county,rucc_2023,rucc_desc,pop_2020,land_sq_mi,density_2020,typology
+06001,Alameda,1,Metro - Counties in metro areas of 1 million population or more,1682353,737.4591796871223,2281.282878211324,Urban core
+06003,Alpine,8,"Nonmetro - Urban population of fewer than 5,000, adjacent to a metro area",1204,738.3403034232463,1.6306843801127553,Rural
+06005,Amador,6,"Nonmetro - Urban population of 5,000 to 20,000, adjacent to a metro area",40474,594.584613363341,68.07105177352949,Rural
+06007,Butte,3,"Metro - Counties in metro areas of fewer than 250,000 population",211632,1636.489620409879,129.32071023279337,Suburban / small metro
+06009,Calaveras,6,"Nonmetro - Urban population of 5,000 to 20,000, adjacent to a metro area",45292,1020.0161216184116,44.40321975317146,Rural
+06011,Colusa,6,"Nonmetro - Urban population of 5,000 to 20,000, adjacent to a metro area",21839,1150.679201766683,18.97922545785978,Rural
+06013,Contra Costa,1,Metro - Counties in metro areas of 1 million population or more,1165927,716.8962852883521,1626.3538030902719,Urban core
+06015,Del Norte,7,"Nonmetro - Urban population of 5,000 to 20,000, not adjacent to a metro area",27743,1006.2014666932197,27.572013079224174,Rural
+06017,El Dorado,1,Metro - Counties in metro areas of 1 million population or more,191185,1707.8410487374786,111.94542966474164,Suburban / small metro
+06019,Fresno,1,Metro - Counties in metro areas of 1 million population or more,1008654,5958.382290025263,169.28319649589378,Suburban / small metro
+06021,Glenn,6,"Nonmetro - Urban population of 5,000 to 20,000, adjacent to a metro area",28917,1313.967535163704,22.007393049020273,Rural
+06023,Humboldt,5,"Nonmetro - Urban population of 20,000 or more, not adjacent to a metro area",136463,3568.0245732865546,38.24609309635503,Rural
+06025,Imperial,3,"Metro - Counties in metro areas of fewer than 250,000 population",179702,4175.528140938068,43.03695099983889,Suburban / small metro
+06027,Inyo,6,"Nonmetro - Urban population of 5,000 to 20,000, adjacent to a metro area",19016,10197.260346882442,1.8648146024646384,Rural
+06029,Kern,2,"Metro - Counties in metro areas of 250,000 to 1 million population",909235,8134.672646817672,111.77278293499587,Suburban / small metro
+06031,Kings,3,"Metro - Counties in metro areas of fewer than 250,000 population",152486,1390.9723782477133,109.6254694806343,Suburban / small metro
+06033,Lake,4,"Nonmetro - Urban population of 20,000 or more, adjacent to a metro area",68163,1255.0820185039383,54.30959809403573,Rural
+06035,Lassen,7,"Nonmetro - Urban population of 5,000 to 20,000, not adjacent to a metro area",32730,4541.368585665052,7.207078523270077,Rural
+06037,Los Angeles,1,Metro - Counties in metro areas of 1 million population or more,10014009,4060.2457132515565,2466.355414726984,Urban core
+06039,Madera,1,Metro - Counties in metro areas of 1 million population or more,156255,2136.9177424524933,73.1216728167878,Suburban / small metro
+06041,Marin,1,Metro - Counties in metro areas of 1 million population or more,262321,520.1410538521739,504.3266591960893,Suburban / small metro
+06043,Mariposa,8,"Nonmetro - Urban population of fewer than 5,000, adjacent to a metro area",17131,1448.8394639773078,11.823946286617929,Rural
+06045,Mendocino,4,"Nonmetro - Urban population of 20,000 or more, adjacent to a metro area",91601,3506.806388775275,26.12091739458446,Rural
+06047,Merced,2,"Metro - Counties in metro areas of 250,000 to 1 million population",281202,1938.0039296782718,145.0987769909643,Suburban / small metro
+06049,Modoc,8,"Nonmetro - Urban population of fewer than 5,000, adjacent to a metro area",8700,3948.2331770241217,2.2035172721377614,Rural
+06051,Mono,7,"Nonmetro - Urban population of 5,000 to 20,000, not adjacent to a metro area",13195,3048.9040600267467,4.32778458758202,Rural
+06053,Monterey,2,"Metro - Counties in metro areas of 250,000 to 1 million population",439035,3281.7176504335384,133.7820759631775,Suburban / small metro
+06055,Napa,3,"Metro - Counties in metro areas of fewer than 250,000 population",138019,751.9750733527499,183.5419881468007,Suburban / small metro
+06057,Nevada,4,"Nonmetro - Urban population of 20,000 or more, adjacent to a metro area",102241,957.7601107211261,106.75011295158211,Rural
+06059,Orange,1,Metro - Counties in metro areas of 1 million population or more,3186989,792.860471857533,4019.6088884762335,Urban core
+06061,Placer,1,Metro - Counties in metro areas of 1 million population or more,404739,1407.0838074233477,287.64384741315314,Suburban / small metro
+06063,Plumas,9,"Nonmetro - Urban population of fewer than 5,000, not adjacent to a metro area",19790,2553.062211162043,7.751475821261893,Rural
+06065,Riverside,1,Metro - Counties in metro areas of 1 million population or more,2418185,7209.253040933844,335.42795436221263,Suburban / small metro
+06067,Sacramento,1,Metro - Counties in metro areas of 1 million population or more,1585055,965.2797228478397,1642.0680580792202,Urban core
+06069,San Benito,1,Metro - Counties in metro areas of 1 million population or more,64209,1388.6515818792698,46.238380338072716,Suburban / small metro
+06071,San Bernardino,1,Metro - Counties in metro areas of 1 million population or more,2181654,20068.16600520996,108.7121762613292,Suburban / small metro
+06073,San Diego,1,Metro - Counties in metro areas of 1 million population or more,3298634,4210.459326008257,783.4380395564308,Urban core
+06075,San Francisco,1,Metro - Counties in metro areas of 1 million population or more,873965,46.699700486269805,18714.573988690885,Urban core
+06077,San Joaquin,2,"Metro - Counties in metro areas of 250,000 to 1 million population",779233,1392.2376022027377,559.6982862459191,Suburban / small metro
+06079,San Luis Obispo,2,"Metro - Counties in metro areas of 250,000 to 1 million population",282424,3300.8417424742543,85.56120590873884,Suburban / small metro
+06081,San Mateo,1,Metro - Counties in metro areas of 1 million population or more,764442,448.6055157990668,1704.040572569327,Urban core
+06083,Santa Barbara,2,"Metro - Counties in metro areas of 250,000 to 1 million population",448229,2733.941097127276,163.94976485447415,Suburban / small metro
+06085,Santa Clara,1,Metro - Counties in metro areas of 1 million population or more,1936259,1291.084196521659,1499.715514461816,Urban core
+06087,Santa Cruz,2,"Metro - Counties in metro areas of 250,000 to 1 million population",270861,445.10555262742116,608.5320625661261,Suburban / small metro
+06089,Shasta,3,"Metro - Counties in metro areas of fewer than 250,000 population",182155,3775.6510337802288,48.24465989316395,Suburban / small metro
+06091,Sierra,8,"Nonmetro - Urban population of fewer than 5,000, adjacent to a metro area",3236,953.1683054714873,3.3949932886189536,Rural
+06093,Siskiyou,7,"Nonmetro - Urban population of 5,000 to 20,000, not adjacent to a metro area",44076,6278.766734183965,7.019849895049245,Rural
+06095,Solano,2,"Metro - Counties in metro areas of 250,000 to 1 million population",453491,821.7362534533025,551.869286640608,Suburban / small metro
+06097,Sonoma,2,"Metro - Counties in metro areas of 250,000 to 1 million population",488863,1575.3368126466032,310.322844026414,Suburban / small metro
+06099,Stanislaus,2,"Metro - Counties in metro areas of 250,000 to 1 million population",552878,1496.1500993145487,369.53377889912076,Suburban / small metro
+06101,Sutter,3,"Metro - Counties in metro areas of fewer than 250,000 population",99633,602.696010832266,165.31219422278286,Suburban / small metro
+06103,Tehama,4,"Nonmetro - Urban population of 20,000 or more, adjacent to a metro area",65829,2949.1368514429205,22.321446347188644,Rural
+06105,Trinity,8,"Nonmetro - Urban population of fewer than 5,000, adjacent to a metro area",16112,3179.267521811133,5.0678339867484565,Rural
+06107,Tulare,2,"Metro - Counties in metro areas of 250,000 to 1 million population",473117,4823.898923613206,98.07771835435247,Suburban / small metro
+06109,Tuolumne,4,"Nonmetro - Urban population of 20,000 or more, adjacent to a metro area",55620,2220.9110589314637,25.04377641613446,Rural
+06111,Ventura,2,"Metro - Counties in metro areas of 250,000 to 1 million population",843843,1840.7748597733912,458.417277658758,Suburban / small metro
+06113,Yolo,1,Metro - Counties in metro areas of 1 million population or more,216403,1012.9884082749709,213.6283083125453,Suburban / small metro
+06115,Yuba,3,"Metro - Counties in metro areas of fewer than 250,000 population",81575,632.0059384365283,129.0731542836484,Suburban / small metro
