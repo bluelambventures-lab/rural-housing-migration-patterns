@@ -39,7 +39,7 @@ header.brand img{width:46px;height:auto}
 .app{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;margin:22px auto 8px}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .tabs button{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .tabs button[aria-pressed=true]{background:#184678;color:#FFF6E9;border-color:#184678}
 :root[data-theme=dark] .tabs button[aria-pressed=true]{background:#31A1C2;border-color:#31A1C2;color:#0f2238}
@@ -116,7 +116,7 @@ footer .d{opacity:.85;flex-basis:100%}
 <main>
 <div class="wrap hero">
   <h1 id="headline">After 2019, California's urban cores sent more people, and far more income, to the rest of the state</h1>
-  <p class="lede" id="lede">County-to-county tax data, jobs, housing, commuting and age data for all 58 counties. Urban cores are the nine dense, large-metro counties (Bay Area, Los Angeles, Orange, San Diego, Sacramento). Rural means nonmetro under USDA's 2023 codes.</p>
+  <p class="lede" id="lede">County-to-county tax data, jobs, housing, commuting, age, race and ethnicity, and language data for all 58 counties. Urban cores are the nine dense, large-metro counties (Bay Area, Los Angeles, Orange, San Diego, Sacramento). Rural means nonmetro under USDA's 2023 codes.</p>
   <div class="stats" id="stats"></div>
 </div>
 
@@ -126,6 +126,7 @@ footer .d{opacity:.85;flex-basis:100%}
       <button id="t-tech" data-theme-key="tech" aria-pressed="false">Technology</button>
       <button id="t-capital" data-theme-key="capital" aria-pressed="false">Capital</button>
       <button id="t-community" data-theme-key="community" aria-pressed="true">Community</button>
+      <button id="t-people" data-theme-key="people" aria-pressed="false">Race &amp; language</button>
     </div>
     <p class="theme-note" id="themeNote"></p>
     <div class="metrics" id="metrics" role="radiogroup" aria-label="Metric"></div>
@@ -179,6 +180,8 @@ footer .d{opacity:.85;flex-basis:100%}
     <li><b>Jobs and industry:</b> BLS QCEW annual averages, 2019 and 2024. Tech and knowledge jobs are private Information (NAICS 51) plus Professional, Scientific and Technical Services (NAICS 54). BLS withholds some small-county cells.</li>
     <li><b>Housing:</b> Zillow Home Value Index (mid-tier, all homes) from December 2019 to the latest month; ACS 2020–2024 home value, rent and income.</li>
     <li><b>Commuting:</b> LEHD LODES 2019 and 2022 home-to-work pairs, aggregated to census tracts; distance is straight-line between tract centers. ACS 2020–2024 for remote work and travel time.</li>
+    <li><b>Race and ethnicity:</b> Census Population Estimates by race and Hispanic origin, July 2019 and July 2024. Groups don't overlap: Hispanic or Latino of any race, then non-Hispanic single-race groups and two or more races. The diversity index is the chance that two residents picked at random are in different groups.</li>
+    <li><b>Languages:</b> ACS 2020–2024 table C16001, people 5 and older. The Census records the language spoken at home, not dialects, and groups smaller languages (for example "Other Indo-European" includes Punjabi, Hindi and Farsi).</li>
     <li><b>County types:</b> USDA ERS Rural-Urban Continuum Codes 2023. Urban core = RUCC 1 and at least 750 people per square mile. Rural = RUCC 4 to 9.</li>
     <li>Prison populations are counted where the prison is, which pulls down net migration in Lassen, Del Norte, Amador and Kings as prisons emptied after 2020.</li>
   </ul>
@@ -239,6 +242,22 @@ const THEMES = {
     {k:"commute_50mi_plus_pct_2022", l:"Workers commuting 50+ miles, 2022", f:"pctAbs", s:"seq"},
     {k:"work_in_urban_core_pct_chg", l:"Share of workers with a job in an urban core, change 2019–22", f:"pts", s:"div"},
     {k:"median_age_chg", l:"Median age, change 2019–24", f:"yrs", s:"div"},
+  ]},
+  people: {note:"Who lives here by race and ethnicity (Census estimates, July 2019 to July 2024), and languages spoken at home (ACS 2020–24). The Census records languages, not dialects.", metrics:[
+    {k:"diversity_index_chg", l:"Diversity index, change 2019–24 (0–100 scale)", f:"rate", s:"div"},
+    {k:"diversity_index_2024", l:"Diversity index, 2024: chance two residents differ in race or ethnicity", f:"pctAbs", s:"seq"},
+    {k:"hispanic_pct_2024", l:"Hispanic or Latino share, 2024", f:"pctAbs", s:"seq"},
+    {k:"hispanic_pct_chg", l:"Hispanic or Latino share, change 2019–24", f:"pts", s:"div"},
+    {k:"nh_white_pct_2024", l:"White (non-Hispanic) share, 2024", f:"pctAbs", s:"seq"},
+    {k:"nh_white_pct_chg", l:"White (non-Hispanic) share, change 2019–24", f:"pts", s:"div"},
+    {k:"nh_asian_pct_2024", l:"Asian (non-Hispanic) share, 2024", f:"pctAbs", s:"seq"},
+    {k:"nh_asian_pct_chg", l:"Asian (non-Hispanic) share, change 2019–24", f:"pts", s:"div"},
+    {k:"nh_black_pct_2024", l:"Black (non-Hispanic) share, 2024", f:"pctAbs", s:"seq"},
+    {k:"nh_aian_pct_2024", l:"American Indian / Alaska Native (non-Hispanic) share, 2024", f:"pctAbs", s:"seq"},
+    {k:"non_english_home_pct", l:"Speak a language other than English at home, 2020–24", f:"pctAbs", s:"seq"},
+    {k:"spanish_home_pct", l:"Speak Spanish at home, 2020–24", f:"pctAbs", s:"seq"},
+    {k:"asian_pi_lang_home_pct", l:"Speak an Asian or Pacific Island language at home, 2020–24", f:"pctAbs", s:"seq"},
+    {k:"limited_english_pct", l:"Speak English less than very well, 2020–24", f:"pctAbs", s:"seq"},
   ]},
 };
 const ALL = Object.values(THEMES).flatMap(t => t.metrics);
@@ -305,11 +324,12 @@ function onEachFeature(f, l){
 }
 function openDetail(p){
   const d = document.getElementById("detail");
-  const grp = Object.entries(THEMES).map(([k,t]) => `<div class="grp">${{tech:"Technology",capital:"Capital",community:"Community"}[k]}</div><dl>` +
+  const grp = Object.entries(THEMES).map(([k,t]) => `<div class="grp">${{tech:"Technology",capital:"Capital",community:"Community",people:"Race & language"}[k]}</div><dl>` +
     t.metrics.map(m => `<dt>${esc(m.l)}</dt><dd>${show(m, p[m.k])}</dd>`).join("") + `</dl>`).join("");
   const extra = p.top_gaining_sector ? `<p style="margin:4px 0 0">Biggest job gain 2019–24: <b>${esc(p.top_gaining_sector)}</b> (+${fmt.int(p.top_gaining_sector_jobs)})</p>` : "";
+  const langs = p.top_non_english_lang ? `<p style="margin:4px 0 0">Largest group: <b>${esc(p.largest_group)}</b>. Most common languages after English: <b>${esc(p.top_non_english_lang)}</b>, then ${esc(p.second_non_english_lang)} (${show({f:"pctAbs"}, p.second_lang_home_pct)}).</p>` : "";
   d.innerHTML = `<button aria-label="Close" id="closeDetail">×</button><h3>${esc(p.county)} County</h3>
-    <div class="ty">${esc(p.typology)} · ${fmt.int(p.pop_2024)} residents (2024)</div>${grp}${extra}`;
+    <div class="ty">${esc(p.typology)} · ${fmt.int(p.pop_2024)} residents (2024)</div>${grp}${extra}${langs}`;
   d.classList.add("on");
   document.getElementById("closeDetail").onclick = () => d.classList.remove("on");
 }
@@ -395,6 +415,9 @@ const cmp = [
   ["Work from home, 2020–24", "Remote work is highest in the cores, but rural counties are ahead of the suburban ring.", [["Share","wfh_pct"]], "pctAbs"],
   ["Tech and knowledge jobs, change 2019–24", "Where BLS publishes it, rural counties added tech and knowledge jobs while the cores shed them.", [["Change","tech_emp_chg_pct"]], "pct"],
   ["Median age, change 2019–24", "The cores aged by more than a year; the rural median age barely moved.", [["Change","median_age_chg"]], "yrs"],
+  ["Diversity index, change 2019–24", "Rural counties diversified about six times faster than the cores, mostly from Hispanic and multiracial growth.", [["Change (points, 0–100 scale)","diversity_index_chg"]], "rate"],
+  ["Race and ethnicity, share change 2019–24", "The White share fell everywhere. Hispanic shares grew most outside the cores; Asian shares grew most inside them.", [["Hispanic or Latino","hispanic_pct_chg"],["White (non-Hispanic)","nh_white_pct_chg"],["Asian (non-Hispanic)","nh_asian_pct_chg"]], "pts"],
+  ["Languages at home, 2020–24", "Rural counties are far more English-only, so arrivals and service needs look different there.", [["Speak a language other than English","non_english_home_pct"],["Speak English less than very well","limited_english_pct"]], "pctAbs"],
 ];
 document.getElementById("compare").innerHTML = cmp.map(([title, note, series, f]) => {
   const rows = series.map(([lab,k]) => {

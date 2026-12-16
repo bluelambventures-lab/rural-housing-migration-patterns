@@ -10,7 +10,7 @@ Outputs (all aggregated to county; no record-level data):
 """
 import pandas as pd
 
-from etl import (extract_acs, extract_geography, extract_irs_migration, extract_lodes,
+from etl import (extract_acs, extract_demographics, extract_geography, extract_irs_migration, extract_lodes,
                  extract_population, extract_qcew, extract_zillow)
 from etl.common import log
 from etl.config import IRS_POST_PERIOD, IRS_PRE_PERIOD, PROCESSED
@@ -66,11 +66,12 @@ def build(run_extracts: bool = True):
         qcew = extract_qcew.build()
         zhvi = extract_zillow.build()
         lodes = extract_lodes.build(cores)
+        demo = extract_demographics.build()
     else:
         rd = lambda n: pd.read_csv(PROCESSED / n, dtype={"fips": str, "orig": str, "dest": str})
-        flows, pop, acs, qcew, zhvi, lodes = (rd(n) for n in (
+        flows, pop, acs, qcew, zhvi, lodes, demo = (rd(n) for n in (
             "ca_irs_county_flows.csv", "ca_population.csv", "ca_acs.csv",
-            "ca_qcew.csv", "ca_zhvi.csv", "ca_lodes.csv"))
+            "ca_qcew.csv", "ca_zhvi.csv", "ca_lodes.csv", "ca_demographics.csv"))
 
     core_m, net_pairs = core_flow_metrics(flows, cores, pop)
 
@@ -86,7 +87,8 @@ def build(run_extracts: bool = True):
              .merge(acs, on="fips", how="left")
              .merge(qcew, on="fips", how="left")
              .merge(zhvi, on="fips", how="left")
-             .merge(lw.reset_index(), on="fips", how="left"))
+             .merge(lw.reset_index(), on="fips", how="left")
+             .merge(demo, on="fips", how="left"))
     panel = panel.sort_values("fips")
     panel.to_csv(PROCESSED / "ca_county_panel.csv", index=False, float_format="%.4f")
 
