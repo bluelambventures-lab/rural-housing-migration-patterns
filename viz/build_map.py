@@ -30,6 +30,13 @@ FIELDS = [
     # Technology
     "wfh_pct", "tech_emp_chg_pct", "tech_share_2024", "emp_chg_pct", "emp_2024",
     "top_gaining_sector", "top_gaining_sector_jobs", "unemployment_pct",
+    # Demographics: race / ethnicity (PEP 2019 vs 2024) and languages at home (ACS 2020-24)
+    "hispanic_pct_2024", "hispanic_pct_chg", "nh_white_pct_2024", "nh_white_pct_chg",
+    "nh_asian_pct_2024", "nh_asian_pct_chg", "nh_black_pct_2024", "nh_black_pct_chg",
+    "nh_aian_pct_2024", "nh_nhpi_pct_2024", "nh_multi_pct_2024", "nh_multi_pct_chg",
+    "diversity_index_2024", "diversity_index_chg", "largest_group",
+    "non_english_home_pct", "spanish_home_pct", "asian_pi_lang_home_pct", "limited_english_pct",
+    "top_non_english_lang", "second_non_english_lang", "second_lang_home_pct",
 ]
 
 
@@ -99,6 +106,12 @@ def build():
             "median_age_chg": wavg("median_age_chg"),
             "emp_chg_pct": wavg("emp_chg_pct"),
             "tech_emp_chg_pct": wavg("tech_emp_chg_pct"),
+            "diversity_index_chg": wavg("diversity_index_chg", "pop_2024"),
+            "hispanic_pct_chg": wavg("hispanic_pct_chg", "pop_2024"),
+            "nh_white_pct_chg": wavg("nh_white_pct_chg", "pop_2024"),
+            "nh_asian_pct_chg": wavg("nh_asian_pct_chg", "pop_2024"),
+            "non_english_home_pct": wavg("non_english_home_pct", "pop_2024"),
+            "limited_english_pct": wavg("limited_english_pct", "pop_2024"),
         },
         "counts": summary["counties"].astype(int).to_dict(),
     }

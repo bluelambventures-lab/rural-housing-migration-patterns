@@ -38,6 +38,8 @@ public federal data by the ETL scripts in this repo.
 - **Remote work makes it possible, and long commutes are the cost.** 32% of rural resident workers commute more than 50 miles (straight-line, LODES 2022), against 12% in the cores, and the share of rural workers with a job in an urban core rose 1.8 points from 2019.
 - **Industry is shifting.** Where BLS publishes it, tech and knowledge jobs (NAICS 51 + 54) grew 5% in rural counties from 2019 to 2024 and fell 1.4% in the cores.
 - **Demographics.** The cores' median age rose 1.4 years from 2019 to 2024. The rural median barely moved (+0.1).
+- **Race and ethnicity.** Rural counties diversified fastest: their diversity index rose 3.1 points from 2019 to 2024, against 0.5 in the cores. The White (non-Hispanic) share fell in every county type. Hispanic shares grew most outside the cores (+2.7 points rural), and Asian shares grew most inside them (+1.8).
+- **Languages.** 16% of rural residents speak a language other than English at home, against 48% in the cores, and 5% speak English less than very well (19% in the cores). Spanish is the most common non-English language in all 58 counties. The Census records languages, not dialects.
 
 Population-weighted figures come from `data/processed/ca_county_panel.csv` and `typology_summary.csv`.
 
@@ -57,6 +59,8 @@ The density floor is 750 rather than 1,000 so San Diego, whose large backcountry
 |---|---|---|---|
 | Migration and capital | [IRS SOI county-to-county migration](https://www.irs.gov/statistics/soi-tax-stats-migration-data) | Filing years 2015–2023 | `etl/extract_irs_migration.py` |
 | Population, age | [Census Population Estimates](https://www.census.gov/programs-surveys/popest.html) | Vintages 2020 and 2024 | `etl/extract_population.py` |
+| Race and ethnicity | Census Population Estimates, county characteristics by race and Hispanic origin | July 2019 and July 2024 | `etl/extract_demographics.py` |
+| Languages spoken at home | ACS 5-year table C16001 (with English ability) | 2020–2024 | `etl/extract_demographics.py` |
 | Housing, income, commute time, remote work | [ACS 5-year, table-based summary file](https://www.census.gov/programs-surveys/acs/data/summary-file.html) | 2020–2024 | `etl/extract_acs.py` |
 | Jobs, pay, industry | [BLS QCEW](https://www.bls.gov/cew/) county annual averages | 2019, 2024 | `etl/extract_qcew.py` |
 | Home values | [Zillow ZHVI](https://www.zillow.com/research/data/), county, mid-tier | Dec 2019 → latest month | `etl/extract_zillow.py` |
@@ -82,6 +86,7 @@ No API keys are needed. The ACS comes from the Census summary files instead of t
 │   ├── extract_qcew.py
 │   ├── extract_zillow.py
 │   ├── extract_lodes.py
+│   ├── extract_demographics.py  # race/ethnicity + languages at home
 │   └── build_panel.py         # joins everything, derives core→county metrics
 ├── viz/
 │   ├── template.html          # branded Leaflet map template
@@ -108,14 +113,14 @@ To move to newer releases, change the vintages at the top of `etl/config.py` (fo
 
 | File | Grain | What's in it |
 |---|---|---|
-| `ca_county_panel.csv` / `.geojson` | County | Every metric below, plus typology (83 columns) |
+| `ca_county_panel.csv` / `.geojson` | County | Every metric below, plus typology (107 columns) |
 | `ca_core_to_county_flows.csv` | Core → county pair | Net people per year, 2015–19 and 2019–23 |
 | `ca_irs_county_flows.csv` | County pair × year | IRS CA→CA flows (returns, people, AGI) |
 | `typology_summary.csv` | County type | Roll-ups of population, migration, AGI and jobs |
 | `ca_qcew_supersectors.csv` | County × supersector × year | Private employment by NAICS supersector |
-| `ca_acs.csv`, `ca_population.csv`, `ca_qcew.csv`, `ca_zhvi.csv`, `ca_lodes.csv` | County | Per-source extracts |
+| `ca_acs.csv`, `ca_population.csv`, `ca_demographics.csv`, `ca_qcew.csv`, `ca_zhvi.csv`, `ca_lodes.csv` | County | Per-source extracts |
 
-Key derived fields: `net_from_cores_per1k_post` (net movers from urban cores per 1,000 residents a year), `net_agi_from_cores_musd_post` ($M a year), `agi_per_return_in_from_cores_post`, `zhvi_chg_pct`, `price_to_income`, `wfh_pct`, `tech_emp_chg_pct`, `commute_50mi_plus_pct_2022`, `work_in_urban_core_pct_chg`, `median_age_chg`. `_pre` means filing years 2015–2019 and `_post` means 2019–2023.
+Key derived fields: `net_from_cores_per1k_post` (net movers from urban cores per 1,000 residents a year), `net_agi_from_cores_musd_post` ($M a year), `agi_per_return_in_from_cores_post`, `zhvi_chg_pct`, `price_to_income`, `wfh_pct`, `tech_emp_chg_pct`, `commute_50mi_plus_pct_2022`, `work_in_urban_core_pct_chg`, `median_age_chg`, `hispanic_pct_2024` / `_chg` (and the other race groups), `diversity_index_2024` / `_chg`, `non_english_home_pct`, `spanish_home_pct`, `limited_english_pct`, `top_non_english_lang`. `_pre` means filing years 2015–2019 and `_post` means 2019–2023.
 
 ## Caveats
 
@@ -123,6 +128,7 @@ Key derived fields: `net_from_cores_per1k_post` (net movers from urban cores per
 - **AGI is nominal.** Consumer prices rose about 11% between the midpoints of the two windows (CPI-U, 2017 to 2021), so in real terms the income shift is about +73%, not +91%.
 - **Prisons count where they are.** Falling prison populations after 2020 pull down net migration in Lassen, Del Norte, Amador and Kings.
 - **Commute distance is straight-line** between home and work tract centers, not road miles. LODES jobs are counted at the employer's reporting address.
+- **Language groups are broad.** ACS county files group smaller languages, so "Other Indo-European" (Punjabi, Hindi, Farsi and others) and "Other Asian & Pacific Island" hide a lot of detail. Language is a 2020–24 snapshot, not a change.
 - **ACS 2020–2024 is a five-year average** covering the pandemic years, so it is a snapshot, not a change.
 
 ## Showing it to clients
