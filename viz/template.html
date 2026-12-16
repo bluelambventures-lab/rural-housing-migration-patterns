@@ -39,15 +39,16 @@ header.brand img{width:46px;height:auto}
 .app{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;margin:22px auto 8px}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
-.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .tabs button{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .tabs button[aria-pressed=true]{background:#184678;color:#FFF6E9;border-color:#184678}
 :root[data-theme=dark] .tabs button[aria-pressed=true]{background:#31A1C2;border-color:#31A1C2;color:#0f2238}
 .tabs button:focus-visible,select:focus-visible,label:focus-within{outline:3px solid var(--teal);outline-offset:2px}
-.metrics{display:flex;flex-direction:column;gap:4px}
+.metrics{display:flex;flex-direction:column;gap:4px;max-height:360px;overflow-y:auto;padding-inline-end:4px;border-block:1px solid var(--line);padding-block:6px}
 .metrics label{display:flex;gap:8px;align-items:flex-start;padding:8px 8px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1.3}
 .metrics label:has(input:checked){background:light-dark(#eef5f8,#1f3d60)}
 .metrics input{margin-top:3px;accent-color:#184678}
+.mgrp{font-weight:700;font-size:13.5px;color:var(--accent);margin:10px 8px 2px}
 .theme-note{font-size:14px;color:var(--muted);margin:0}
 .legend .ttl{font-weight:600;font-size:14px;margin-bottom:6px}
 .legend .bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px}
@@ -126,7 +127,6 @@ footer .d{opacity:.85;flex-basis:100%}
       <button id="t-tech" data-theme-key="tech" aria-pressed="false">Technology</button>
       <button id="t-capital" data-theme-key="capital" aria-pressed="false">Capital</button>
       <button id="t-community" data-theme-key="community" aria-pressed="true">Community</button>
-      <button id="t-people" data-theme-key="people" aria-pressed="false">Race &amp; language</button>
     </div>
     <p class="theme-note" id="themeNote"></p>
     <div class="metrics" id="metrics" role="radiogroup" aria-label="Metric"></div>
@@ -235,16 +235,14 @@ const THEMES = {
     {k:"price_to_income", l:"Home value to household income, 2020–24", f:"ratio", s:"seq"},
     {k:"pay_chg_pct", l:"Average annual pay, change 2019–24", f:"pct", s:"seq"},
   ]},
-  community: {note:"Who is arriving, how far they travel to work, and how the population is aging.", metrics:[
+  community: {note:"Who is arriving, how far they commute, age, race and ethnicity (July 2019 to July 2024) and languages spoken at home (ACS 2020–24; the Census records languages, not dialects). Scroll the list for more.", metrics:[
     {k:"net_from_cores_per1k_post", l:"Net movers from urban cores per 1,000 residents a year, 2019–23", f:"rate", s:"div"},
     {k:"net_from_cores_per1k_shift", l:"Same, change from 2015–19", f:"rate", s:"div"},
     {k:"netdom_rate_2020_24", l:"Net domestic migration, all origins, per 1,000 a year, 2020–24", f:"rate", s:"div"},
     {k:"commute_50mi_plus_pct_2022", l:"Workers commuting 50+ miles, 2022", f:"pctAbs", s:"seq"},
     {k:"work_in_urban_core_pct_chg", l:"Share of workers with a job in an urban core, change 2019–22", f:"pts", s:"div"},
     {k:"median_age_chg", l:"Median age, change 2019–24", f:"yrs", s:"div"},
-  ]},
-  people: {note:"Who lives here by race and ethnicity (Census estimates, July 2019 to July 2024), and languages spoken at home (ACS 2020–24). The Census records languages, not dialects.", metrics:[
-    {k:"diversity_index_chg", l:"Diversity index, change 2019–24 (0–100 scale)", f:"rate", s:"div"},
+    {g:"Race and ethnicity", k:"diversity_index_chg", l:"Diversity index, change 2019–24 (0–100 scale)", f:"rate", s:"div"},
     {k:"diversity_index_2024", l:"Diversity index, 2024: chance two residents differ in race or ethnicity", f:"pctAbs", s:"seq"},
     {k:"hispanic_pct_2024", l:"Hispanic or Latino share, 2024", f:"pctAbs", s:"seq"},
     {k:"hispanic_pct_chg", l:"Hispanic or Latino share, change 2019–24", f:"pts", s:"div"},
@@ -254,7 +252,7 @@ const THEMES = {
     {k:"nh_asian_pct_chg", l:"Asian (non-Hispanic) share, change 2019–24", f:"pts", s:"div"},
     {k:"nh_black_pct_2024", l:"Black (non-Hispanic) share, 2024", f:"pctAbs", s:"seq"},
     {k:"nh_aian_pct_2024", l:"American Indian / Alaska Native (non-Hispanic) share, 2024", f:"pctAbs", s:"seq"},
-    {k:"non_english_home_pct", l:"Speak a language other than English at home, 2020–24", f:"pctAbs", s:"seq"},
+    {g:"Languages spoken at home", k:"non_english_home_pct", l:"Speak a language other than English at home, 2020–24", f:"pctAbs", s:"seq"},
     {k:"spanish_home_pct", l:"Speak Spanish at home, 2020–24", f:"pctAbs", s:"seq"},
     {k:"asian_pi_lang_home_pct", l:"Speak an Asian or Pacific Island language at home, 2020–24", f:"pctAbs", s:"seq"},
     {k:"limited_english_pct", l:"Speak English less than very well, 2020–24", f:"pctAbs", s:"seq"},
@@ -324,7 +322,7 @@ function onEachFeature(f, l){
 }
 function openDetail(p){
   const d = document.getElementById("detail");
-  const grp = Object.entries(THEMES).map(([k,t]) => `<div class="grp">${{tech:"Technology",capital:"Capital",community:"Community",people:"Race & language"}[k]}</div><dl>` +
+  const grp = Object.entries(THEMES).map(([k,t]) => `<div class="grp">${{tech:"Technology",capital:"Capital",community:"Community"}[k]}</div><dl>` +
     t.metrics.map(m => `<dt>${esc(m.l)}</dt><dd>${show(m, p[m.k])}</dd>`).join("") + `</dl>`).join("");
   const extra = p.top_gaining_sector ? `<p style="margin:4px 0 0">Biggest job gain 2019–24: <b>${esc(p.top_gaining_sector)}</b> (+${fmt.int(p.top_gaining_sector_jobs)})</p>` : "";
   const langs = p.top_non_english_lang ? `<p style="margin:4px 0 0">Largest group: <b>${esc(p.largest_group)}</b>. Most common languages after English: <b>${esc(p.top_non_english_lang)}</b>, then ${esc(p.second_non_english_lang)} (${show({f:"pctAbs"}, p.second_lang_home_pct)}).</p>` : "";
@@ -358,6 +356,7 @@ function drawArcs(){
 function renderMetrics(){
   document.getElementById("themeNote").textContent = THEMES[theme].note;
   document.getElementById("metrics").innerHTML = THEMES[theme].metrics.map((m,i) =>
+    (m.g ? `<div class="mgrp">${esc(m.g)}</div>` : "") +
     `<label><input type="radio" name="metric" value="${m.k}" ${m.k===metric.k?"checked":""}> <span>${esc(m.l)}</span></label>`).join("");
   document.querySelectorAll("#metrics input").forEach(inp => inp.addEventListener("change", () => {
     metric = ALL.find(m => m.k===inp.value); refresh();
