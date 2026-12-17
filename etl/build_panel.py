@@ -10,7 +10,7 @@ Outputs (all aggregated to county; no record-level data):
 """
 import pandas as pd
 
-from etl import (extract_acs, extract_demographics, extract_geography, extract_irs_migration, extract_lodes,
+from etl import (extract_acs, extract_demographics, extract_group_quarters, extract_geography, extract_irs_migration, extract_lodes,
                  extract_population, extract_qcew, extract_zillow)
 from etl.common import log
 from etl.config import IRS_POST_PERIOD, IRS_PRE_PERIOD, PROCESSED
@@ -67,11 +67,13 @@ def build(run_extracts: bool = True):
         zhvi = extract_zillow.build()
         lodes = extract_lodes.build(cores)
         demo = extract_demographics.build()
+        gq = extract_group_quarters.build(pop)
     else:
         rd = lambda n: pd.read_csv(PROCESSED / n, dtype={"fips": str, "orig": str, "dest": str})
-        flows, pop, acs, qcew, zhvi, lodes, demo = (rd(n) for n in (
+        flows, pop, acs, qcew, zhvi, lodes, demo, gq = (rd(n) for n in (
             "ca_irs_county_flows.csv", "ca_population.csv", "ca_acs.csv",
-            "ca_qcew.csv", "ca_zhvi.csv", "ca_lodes.csv", "ca_demographics.csv"))
+            "ca_qcew.csv", "ca_zhvi.csv", "ca_lodes.csv", "ca_demographics.csv",
+            "ca_group_quarters.csv"))
 
     core_m, net_pairs = core_flow_metrics(flows, cores, pop)
 
@@ -88,7 +90,8 @@ def build(run_extracts: bool = True):
              .merge(qcew, on="fips", how="left")
              .merge(zhvi, on="fips", how="left")
              .merge(lw.reset_index(), on="fips", how="left")
-             .merge(demo, on="fips", how="left"))
+             .merge(demo, on="fips", how="left")
+             .merge(gq, on="fips", how="left"))
     panel = panel.sort_values("fips")
     panel.to_csv(PROCESSED / "ca_county_panel.csv", index=False, float_format="%.4f")
 
@@ -103,6 +106,9 @@ def build(run_extracts: bool = True):
     agg = panel.groupby("typology").agg(
         counties=("fips", "count"), pop_2019=("pop_2019", "sum"), pop_2024=("pop_2024", "sum"),
         netdom_2015_19=("netdom_2015_19", "sum"), netdom_2020_24=("netdom_2020_24", "sum"),
+        gq_chg_2015_19=("gq_chg_2015_19", "sum"), gq_chg_2020_24=("gq_chg_2020_24", "sum"),
+        netdom_ex_gq_2015_19=("netdom_ex_gq_2015_19", "sum"), netdom_ex_gq_2020_24=("netdom_ex_gq_2020_24", "sum"),
+        incarcerated_adult_2020=("incarcerated_adult_2020", "sum"),
         net_people_from_cores_pre=("net_people_from_cores_pre", "sum"),
         net_people_from_cores_post=("net_people_from_cores_post", "sum"),
         net_agi_from_cores_musd_pre=("net_agi_from_cores_musd_pre", "sum"),

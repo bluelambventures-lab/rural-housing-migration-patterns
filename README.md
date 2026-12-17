@@ -60,6 +60,7 @@ The density floor is 750 rather than 1,000 so San Diego, whose large backcountry
 | Migration and capital | [IRS SOI county-to-county migration](https://www.irs.gov/statistics/soi-tax-stats-migration-data) | Filing years 2015–2023 | `etl/extract_irs_migration.py` |
 | Population, age | [Census Population Estimates](https://www.census.gov/programs-surveys/popest.html) | Vintages 2020 and 2024 | `etl/extract_population.py` |
 | Race and ethnicity | Census Population Estimates, county characteristics by race and Hispanic origin | July 2019 and July 2024 | `etl/extract_demographics.py` |
+| Incarcerated and group-quarters population | 2020 Census P.L. 94-171 table P5; Census PEP group-quarters estimates | April 2020; 2015–2024 | `etl/extract_group_quarters.py` |
 | Languages spoken at home | ACS 5-year table C16001 (with English ability) | 2020–2024 | `etl/extract_demographics.py` |
 | Housing, income, commute time, remote work | [ACS 5-year, table-based summary file](https://www.census.gov/programs-surveys/acs/data/summary-file.html) | 2020–2024 | `etl/extract_acs.py` |
 | Jobs, pay, industry | [BLS QCEW](https://www.bls.gov/cew/) county annual averages | 2019, 2024 | `etl/extract_qcew.py` |
@@ -87,6 +88,7 @@ No API keys are needed. The ACS comes from the Census summary files instead of t
 │   ├── extract_zillow.py
 │   ├── extract_lodes.py
 │   ├── extract_demographics.py  # race/ethnicity + languages at home
+│   ├── extract_group_quarters.py  # incarcerated + group-quarters population
 │   └── build_panel.py         # joins everything, derives core→county metrics
 ├── viz/
 │   ├── template.html          # branded Leaflet map template
@@ -113,12 +115,12 @@ To move to newer releases, change the vintages at the top of `etl/config.py` (fo
 
 | File | Grain | What's in it |
 |---|---|---|
-| `ca_county_panel.csv` / `.geojson` | County | Every metric below, plus typology (107 columns) |
+| `ca_county_panel.csv` / `.geojson` | County | Every metric below, plus typology (123 columns) |
 | `ca_core_to_county_flows.csv` | Core → county pair | Net people per year, 2015–19 and 2019–23 |
 | `ca_irs_county_flows.csv` | County pair × year | IRS CA→CA flows (returns, people, AGI) |
 | `typology_summary.csv` | County type | Roll-ups of population, migration, AGI and jobs |
 | `ca_qcew_supersectors.csv` | County × supersector × year | Private employment by NAICS supersector |
-| `ca_acs.csv`, `ca_population.csv`, `ca_demographics.csv`, `ca_qcew.csv`, `ca_zhvi.csv`, `ca_lodes.csv` | County | Per-source extracts |
+| `ca_acs.csv`, `ca_population.csv`, `ca_demographics.csv`, `ca_group_quarters.csv`, `ca_qcew.csv`, `ca_zhvi.csv`, `ca_lodes.csv` | County | Per-source extracts |
 
 Key derived fields: `net_from_cores_per1k_post` (net movers from urban cores per 1,000 residents a year), `net_agi_from_cores_musd_post` ($M a year), `agi_per_return_in_from_cores_post`, `zhvi_chg_pct`, `price_to_income`, `wfh_pct`, `tech_emp_chg_pct`, `commute_50mi_plus_pct_2022`, `work_in_urban_core_pct_chg`, `median_age_chg`, `hispanic_pct_2024` / `_chg` (and the other race groups), `diversity_index_2024` / `_chg`, `non_english_home_pct`, `spanish_home_pct`, `limited_english_pct`, `top_non_english_lang`. `_pre` means filing years 2015–2019 and `_post` means 2019–2023.
 
@@ -126,10 +128,29 @@ Key derived fields: `net_from_cores_per1k_post` (net movers from urban cores per
 
 - **IRS covers tax filers only** and misses people who don't file. Pairs under 20 households are suppressed, so Alpine, Modoc, Sierra and Trinity have no published core flows.
 - **AGI is nominal.** Consumer prices rose about 11% between the midpoints of the two windows (CPI-U, 2017 to 2021), so in real terms the income shift is about +73%, not +91%.
-- **Prisons count where they are.** Falling prison populations after 2020 pull down net migration in Lassen, Del Norte, Amador and Kings.
+- **Prisons count where they are.** See [Incarcerated population](#incarcerated-population) below. Census estimates of net domestic migration include prison changes; the IRS flows don't.
 - **Commute distance is straight-line** between home and work tract centers, not road miles. LODES jobs are counted at the employer's reporting address.
 - **Language groups are broad.** ACS county files group smaller languages, so "Other Indo-European" (Punjabi, Hindi, Farsi and others) and "Other Asian & Pacific Island" hide a lot of detail. Language is a 2020–24 snapshot, not a change.
 - **ACS 2020–2024 is a five-year average** covering the pandemic years, so it is a snapshot, not a change.
+
+## Incarcerated population
+
+The Census counts people in prisons and jails as residents of the county where they are held. When a prison shrinks, Census population estimates book the drop as people moving out of that county, which can swamp real household moves in a small rural county.
+
+| Term | Definition | Source |
+|---|---|---|
+| Adults in prisons and jails (`incarcerated_adult_2020`) | Census group-quarters type "correctional facilities for adults" on April 1, 2020: state and federal prisons, local jails and other municipal confinement, correctional residential centers (halfway houses), military disciplinary barracks and immigration detention. **Juvenile facilities are excluded** and reported separately (`juvenile_facility_2020`). | 2020 Census P.L. 94-171, table P5 |
+| Share of residents (`incarcerated_pct_2020`) | Adults in prisons and jails ÷ April 2020 population base | Same, with Census PEP base |
+| Prison county (`prison_county`) | Adults in prisons and jails ≥ 3% of residents. Seven counties qualify: Lassen (26.5%), Del Norte (10.1%), Amador (10.0%), Kings (9.0%), Tuolumne (5.1%), Imperial (4.1%), Madera (3.9%). | Derived |
+| Group-quarters change (`gq_chg_2015_19`, `gq_chg_2020_24`) | Change in the total group-quarters population over each migration window, all types (prisons, jails, nursing homes, college dorms, military barracks). Census publishes no yearly county series for prisons alone, so this is the closest public measure; in prison counties it is mostly prisons. | Census PEP vintages 2020 and 2024 |
+| Net domestic migration excluding group quarters (`netdom_ex_gq_*`) | Net domestic migration minus the group-quarters change in the same window. This is an approximation, because Census routes group-quarters change through the migration component. | Derived |
+
+**What it changes:**
+- From 2020 to 2024, rural group quarters fell by 4,657 people, about half of the rural counties' 9,464 net domestic loss. Lassen alone fell by 3,218. Excluding group quarters, the rural rate is −1.4 per 1,000 a year instead of −2.8.
+- Amador and Kings did not lose group-quarters population in 2020–24, so their migration figures aren't being pulled down by prisons in that window.
+- **The IRS-based urban-core flow metrics are not affected.** IRS counts tax filers by filing address, so incarcerated people are essentially absent.
+
+The script is `etl/extract_group_quarters.py`.
 
 ## Showing it to clients
 

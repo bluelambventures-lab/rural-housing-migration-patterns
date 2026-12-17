@@ -183,7 +183,8 @@ footer .d{opacity:.85;flex-basis:100%}
     <li><b>Race and ethnicity:</b> Census Population Estimates by race and Hispanic origin, July 2019 and July 2024. Groups don't overlap: Hispanic or Latino of any race, then non-Hispanic single-race groups and two or more races. The diversity index is the chance that two residents picked at random are in different groups.</li>
     <li><b>Languages:</b> ACS 2020–2024 table C16001, people 5 and older. The Census records the language spoken at home, not dialects, and groups smaller languages (for example "Other Indo-European" includes Punjabi, Hindi and Farsi).</li>
     <li><b>County types:</b> USDA ERS Rural-Urban Continuum Codes 2023. Urban core = RUCC 1 and at least 750 people per square mile. Rural = RUCC 4 to 9.</li>
-    <li>Prison populations are counted where the prison is, which pulls down net migration in Lassen, Del Norte, Amador and Kings as prisons emptied after 2020.</li>
+    <li><b>Incarcerated population:</b> the 2020 Census counts people where they are held, not where they lived before. "Adults in prisons and jails" is the Census group-quarters category for correctional facilities for adults on April 1, 2020: state and federal prisons, local jails, correctional residential centers and immigration detention. Juvenile facilities are not included. A prison county has at least 3% of its residents in these facilities (Lassen, Del Norte, Amador, Kings, Tuolumne, Imperial, Madera).</li>
+    <li><b>Prisons and migration:</b> Census estimates book a falling prison or jail population as people moving out, so the map also shows net domestic migration with the change in group quarters (all types, from Census estimates) taken out. In Lassen County, group quarters fell by 3,218 people from 2020 to 2024 as state prisons shrank. The IRS-based flows from the urban cores count tax filers and are not affected.</li>
   </ul>
   <p>Code and data: the ETL scripts in this repository rebuild every number here from the public sources.</p>
 </div></div></section>
@@ -239,9 +240,12 @@ const THEMES = {
     {k:"net_from_cores_per1k_post", l:"Net movers from urban cores per 1,000 residents a year, 2019–23", f:"rate", s:"div"},
     {k:"net_from_cores_per1k_shift", l:"Same, change from 2015–19", f:"rate", s:"div"},
     {k:"netdom_rate_2020_24", l:"Net domestic migration, all origins, per 1,000 a year, 2020–24", f:"rate", s:"div"},
+    {k:"netdom_ex_gq_rate_2020_24", l:"Same, excluding prisons and other group quarters", f:"rate", s:"div"},
     {k:"commute_50mi_plus_pct_2022", l:"Workers commuting 50+ miles, 2022", f:"pctAbs", s:"seq"},
     {k:"work_in_urban_core_pct_chg", l:"Share of workers with a job in an urban core, change 2019–22", f:"pts", s:"div"},
     {k:"median_age_chg", l:"Median age, change 2019–24", f:"yrs", s:"div"},
+    {g:"Incarcerated population", k:"incarcerated_pct_2020", l:"Adults in prisons and jails, share of residents, April 2020", f:"pctAbs", s:"seq"},
+    {k:"gq_chg_rate_2020_24", l:"Group-quarters population change per 1,000 a year, 2020–24 (prisons, jails, nursing homes, dorms)", f:"rate", s:"div"},
     {g:"Race and ethnicity", k:"diversity_index_chg", l:"Diversity index, change 2019–24 (0–100 scale)", f:"rate", s:"div"},
     {k:"diversity_index_2024", l:"Diversity index, 2024: chance two residents differ in race or ethnicity", f:"pctAbs", s:"seq"},
     {k:"hispanic_pct_2024", l:"Hispanic or Latino share, 2024", f:"pctAbs", s:"seq"},
@@ -312,7 +316,7 @@ function onEachFeature(f, l){
   l.bindTooltip(() => {
     const p = f.properties;
     return `<b>${esc(p.county)} County</b><br><span style="color:var(--muted)">${esc(p.typology)}</span><br>
-      <span class="v">${show(metric, p[metric.k])}</span><br>${esc(metric.l)}`;
+      <span class="v">${show(metric, p[metric.k])}</span><br>${esc(metric.l)}${p.prison_county ? `<br><span style="color:var(--muted)">Prison county: ${fmt.pctAbs(p.incarcerated_pct_2020)} of residents were in adult correctional facilities in 2020</span>` : ""}`;
   }, {sticky:true, className:"tt", direction:"top", offset:[0,-8]});
   l.on({
     mouseover: e => e.target.setStyle({weight:2.5, color:"#13253b"}),
@@ -325,9 +329,10 @@ function openDetail(p){
   const grp = Object.entries(THEMES).map(([k,t]) => `<div class="grp">${{tech:"Technology",capital:"Capital",community:"Community"}[k]}</div><dl>` +
     t.metrics.map(m => `<dt>${esc(m.l)}</dt><dd>${show(m, p[m.k])}</dd>`).join("") + `</dl>`).join("");
   const extra = p.top_gaining_sector ? `<p style="margin:4px 0 0">Biggest job gain 2019–24: <b>${esc(p.top_gaining_sector)}</b> (+${fmt.int(p.top_gaining_sector_jobs)})</p>` : "";
+  const pris = p.incarcerated_adult_2020 ? `<p style="margin:4px 0 0">Adults in prisons and jails, April 2020: <b>${fmt.int(p.incarcerated_adult_2020)}</b> (${fmt.pctAbs(p.incarcerated_pct_2020)} of residents)${p.prison_county ? ", a prison county" : ""}. Group-quarters change 2020–24: <b>${p.gq_chg_2020_24>0?"+":""}${fmt.int(p.gq_chg_2020_24)}</b>.</p>` : "";
   const langs = p.top_non_english_lang ? `<p style="margin:4px 0 0">Largest group: <b>${esc(p.largest_group)}</b>. Most common languages after English: <b>${esc(p.top_non_english_lang)}</b>, then ${esc(p.second_non_english_lang)} (${show({f:"pctAbs"}, p.second_lang_home_pct)}).</p>` : "";
   d.innerHTML = `<button aria-label="Close" id="closeDetail">×</button><h3>${esc(p.county)} County</h3>
-    <div class="ty">${esc(p.typology)} · ${fmt.int(p.pop_2024)} residents (2024)</div>${grp}${extra}${langs}`;
+    <div class="ty">${esc(p.typology)} · ${fmt.int(p.pop_2024)} residents (2024)</div>${grp}${extra}${pris}${langs}`;
   d.classList.add("on");
   document.getElementById("closeDetail").onclick = () => d.classList.remove("on");
 }
@@ -407,8 +412,8 @@ new MutationObserver(() => layer.setStyle(styleFor)).observe(document.documentEl
 const order = ["Urban core","Suburban / small metro","Rural"];
 document.getElementById("typekey").innerHTML = order.map(t => `<span><i style="background:${TYPES[t]}"></i>${t} (${S.counts[t]} counties)</span>`).join("") + `<span>Population-weighted averages</span>`;
 const cmp = [
-  ["Net domestic migration, per 1,000 a year", "Cores lost people twice as fast after 2020. Rural counties went from gaining to slightly losing, partly from emptying prisons.",
-    [["2015–19","netdom_rate_2015_19"],["2020–24","netdom_rate_2020_24"]], "rate"],
+  ["Net domestic migration, per 1,000 a year", `Cores lost people twice as fast after 2020. Rural counties went from gaining to losing, but about half of their 2020–24 loss (${fmt.int(-S.rural_gq_chg)} of ${fmt.int(-S.rural_netdom_post)} people) was shrinking prisons and other group quarters.`,
+    [["2015–19","netdom_rate_2015_19"],["2020–24","netdom_rate_2020_24"],["2020–24, excluding group quarters","netdom_ex_gq_rate_2020_24"]], "rate"],
   ["Home values since Dec 2019", "Rural homes gained the least, so they stay the cheapest relative to income.", [["Change","zhvi_chg_pct"]], "pct"],
   ["Commuting 50+ miles, 2022", "Rural workers travel furthest, and more of them now work in an urban core.", [["Share","commute_50mi_plus_pct_2022"],["Job in a core, change 2019–22 (pts)","work_in_urban_core_pct_chg"]], "pctAbs"],
   ["Work from home, 2020–24", "Remote work is highest in the cores, but rural counties are ahead of the suburban ring.", [["Share","wfh_pct"]], "pctAbs"],
