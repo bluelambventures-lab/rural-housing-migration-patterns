@@ -124,13 +124,15 @@ def build():
         "counts": summary["counties"].astype(int).to_dict(),
     }
 
-    logo = base64.b64encode((ROOT / "assets" / "blv-lamb-128.png").read_bytes()).decode()
+    logo = base64.b64encode((ROOT / "assets" / "blv-lamb-256.png").read_bytes()).decode()
+    logo_sm = base64.b64encode((ROOT / "assets" / "blv-lamb-128.png").read_bytes()).decode()
     html = (ROOT / "viz" / "template.html").read_text()
     for key, val in {
         "__COUNTIES__": json.dumps(counties, separators=(",", ":")),
         "__ARCS__": json.dumps(arcs, separators=(",", ":")),
         "__STATS__": json.dumps(stats, separators=(",", ":")),
-        "__LOGO__": f"data:image/png;base64,{logo}",
+        "__LOGO_SM__": f"data:image/png;base64,{logo_sm}",
+        "__LOGO_HERO__": f"data:image/png;base64,{logo}",
         "__BADGE__": BADGE,
         "__DISCLAIMER__": DISCLAIMER,
     }.items():
