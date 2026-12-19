@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>California urban-to-rural migration | Blue Lamb Ventures</title>
 <meta name="claude:search" content="An interactive county map of California showing net migration and income moving from urban cores to rural and exurban counties, alongside job growth, remote work, home values, commuting distance and age shifts. Viewers switch between Technology, Capital and Community themes, hover counties and read a sortable table. Navy, teal and olive data map with a lamb logo header.">
+<link rel="icon" href="__LOGO_SM__">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,7 +14,7 @@
 :root{color-scheme:light dark;
 --navy:#184678;--teal:#31A1C2;--peri:#709EDA;--olive:#6D8C2E;--cream:#FFF6E9;
 --bg:light-dark(#FFF6E9,#0f2238);--card:light-dark(#ffffff,#16304d);--ink:light-dark(#13253b,#f3ede2);
---muted:light-dark(#4f5f72,#b7c3d1);--line:light-dark(#e6dccb,#28476b);--sea:light-dark(#e9eef2,#0b1b2e);
+--muted:light-dark(#4f5f72,#b7c3d1);--line:light-dark(#e6dccb,#28476b);--sea:light-dark(#e4edf8,#0b1b2e);
 --accent:light-dark(#184678,#8fc6e0);--gain:light-dark(#5a7524,#a9c46a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -27,10 +28,16 @@ a{color:var(--accent)}
 .scroll{overflow-x:auto}
 header.brand{background:#184678;color:#FFF6E9}
 header.brand .wrap{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
-header.brand img{width:46px;height:auto}
+header.brand img{width:54px;height:auto}
 .wordmark{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:24px;letter-spacing:.2px}
 .tag{margin-inline-start:auto;font-size:14px;opacity:.85}
 .hero{padding:28px 0 18px}
+.herotop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.herotop img{width:clamp(96px,14vw,170px);height:auto}
+@media(max-width:600px){.herotop{grid-template-columns:minmax(0,1fr)}.herotop img{display:none}}
+.brandcard{position:absolute;left:10px;top:84px;z-index:500;display:flex;gap:8px;align-items:center;background:#184678;color:#FFF6E9;border-radius:10px;padding:6px 10px 6px 6px;font:800 15px Fraunces,Georgia,serif}
+.brandcard img{width:30px}
+.swatches{display:flex;gap:4px}.swatches i{width:18px;height:18px;border-radius:4px;border:1px solid rgba(255,246,233,.5)}
 .hero p.lede{font-size:18px;max-width:70ch;color:var(--muted);margin:12px 0 0}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:22px 0 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
@@ -56,7 +63,7 @@ header.brand img{width:46px;height:auto}
 .legend .ticks{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;font-size:12.5px;color:var(--muted);margin-top:3px}
 .legend .ticks span{text-align:center}
 .legend .na{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);margin-top:8px}
-.legend .na i{width:14px;height:14px;border-radius:3px;background:repeating-linear-gradient(45deg,#cfd6dd 0 3px,transparent 3px 6px);border:1px solid #b9c2cb}
+.legend .na i{width:14px;height:14px;border-radius:3px;background:repeating-linear-gradient(45deg,#c9d3e3 0 3px,transparent 3px 6px);border:1px solid #b9c2cb}
 .toggles{display:flex;flex-direction:column;gap:6px;font-size:14.5px}
 .toggles label{display:flex;gap:8px;align-items:center;min-height:32px;cursor:pointer}
 select{font:16px "Hanken Grotesk",sans-serif;padding:8px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;width:100%}
@@ -109,15 +116,17 @@ footer .d{opacity:.85;flex-basis:100%}
 </head>
 <body>
 <header class="brand"><div class="wrap">
-  <img src="__LOGO__" alt="Blue Lamb Ventures lamb logo">
+  <img src="__LOGO_SM__" alt="Blue Lamb Ventures lamb logo">
   <span class="wordmark">Blue Lamb Ventures</span>
   <span class="tag">Technology • Capital • Community</span>
 </div></header>
 
 <main>
 <div class="wrap hero">
+  <div class="herotop"><div>
   <h1 id="headline">After 2019, California's urban cores sent more people, and far more income, to the rest of the state</h1>
   <p class="lede" id="lede">County-to-county tax data, jobs, housing, commuting, age, race and ethnicity, and language data for all 58 counties. Urban cores are the nine dense, large-metro counties (Bay Area, Los Angeles, Orange, San Diego, Sacramento). Rural means nonmetro under USDA's 2023 codes.</p>
+  </div><img src="__LOGO_HERO__" alt="Blue Lamb Ventures lamb"></div>
   <div class="stats" id="stats"></div>
 </div>
 
@@ -143,8 +152,9 @@ footer .d{opacity:.85;flex-basis:100%}
   <div class="mapbox">
     <div id="map" role="img" aria-label="Map of California counties colored by the selected metric"></div>
     <div class="detail" id="detail" aria-live="polite"></div>
+    <div class="brandcard"><img src="__LOGO_SM__" alt="">Blue Lamb Ventures</div>
     <div class="disc"><strong>Illustrative.</strong> __DISCLAIMER__ Public data, county aggregates only.</div>
-    <div class="badge"><img src="__LOGO__" alt="">__BADGE__</div>
+    <div class="badge"><img src="__LOGO_SM__" alt="">__BADGE__</div>
   </div>
 </div>
 
@@ -191,8 +201,9 @@ footer .d{opacity:.85;flex-basis:100%}
 </main>
 
 <footer><div class="wrap">
-  <img src="__LOGO__" alt="">
+  <img src="__LOGO_SM__" alt="">
   <strong>Blue Lamb Ventures</strong><span>__BADGE__</span>
+  <span class="swatches" aria-label="Brand palette"><i style="background:#184678"></i><i style="background:#31A1C2"></i><i style="background:#709EDA"></i><i style="background:#6D8C2E"></i><i style="background:#FFF6E9"></i></span>
   <span class="d">__DISCLAIMER__</span>
 </div></footer>
 
@@ -203,8 +214,11 @@ const COUNTIES = __COUNTIES__;
 const ARCS = __ARCS__;
 const S = __STATS__;
 
-const DIV = ["#184678","#4A77B4","#A9C3EA","#ECEAE4","#C3D396","#8AA64A","#4F661C"];
-const SEQ = ["#E3F1F5","#B3DBE7","#7CC3D8","#31A1C2","#23739C","#184678"];
+// Blue Lamb Ventures palette: navy #184678, teal #31A1C2, periwinkle #709EDA, olive #6D8C2E, cream #FFF6E9.
+// Diverging: navy / periwinkle (loss) -> warm cream-gray midpoint -> olive (gain).
+const DIV = ["#184678","#4876B0","#709EDA","#EDE4D3","#A9BE72","#6D8C2E","#48601C"];
+// Sequential: cream -> teal -> navy.
+const SEQ = ["#F3E9D8","#C4E1E9","#7FC1D6","#31A1C2","#24739D","#184678"];
 const TYPES = {"Urban core":"#184678","Suburban / small metro":"#31A1C2","Rural":"#6D8C2E"};
 
 const fmt = {
@@ -285,7 +299,7 @@ new ResizeObserver(() => map.invalidateSize()).observe(document.getElementById("
 map.on("focus", () => map.scrollWheelZoom.enable());
 map.on("blur", () => map.scrollWheelZoom.disable());
 const coreLayer = L.geoJSON({type:"FeatureCollection", features:COUNTIES.features.filter(f => f.properties.typology==="Urban core")},
-  {style:{color:"#0d2a4a", weight:2.6, fill:false, dashArray:"5 3"}, interactive:false}).addTo(map);
+  {style:{color:"#184678", weight:2.6, fill:false, dashArray:"5 3"}, interactive:false}).addTo(map);
 const arcLayer = L.layerGroup().addTo(map);
 
 function values(k){ return COUNTIES.features.map(f => f.properties[k]).filter(v => v!==null && v!==undefined); }
@@ -308,7 +322,7 @@ function styleFor(f){
   const c = colorFor(f.properties[metric.k]);
   const dark = document.documentElement.dataset.theme==="dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
   return c ? {fillColor:c, fillOpacity:0.92, color:dark?"#0f2238":"#ffffff", weight:1}
-           : {fillColor:"#cfd6dd", fillOpacity:0.55, color:dark?"#0f2238":"#ffffff", weight:1, dashArray:"2 2"};
+           : {fillColor:"#c9d3e3", fillOpacity:0.55, color:dark?"#0f2238":"#ffffff", weight:1, dashArray:"2 2"};
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const show = (m, v) => (v===null||v===undefined) ? "Not published" : fmt[m.f](v);
@@ -351,8 +365,8 @@ function drawArcs(){
   const max = Math.max(...list.map(a => a.n));
   list.forEach(a => {
     const w = 1.2 + 7*Math.sqrt(a.n/max);
-    const line = L.polyline(curve(a.a, a.b), {color:"#0d2a4a", weight:w, opacity:0.7, lineCap:"round"}).addTo(arcLayer);
-    L.circleMarker(a.b, {radius:Math.max(2.5,w*0.55), color:"#ffffff", weight:1.5, fillColor:"#0d2a4a", fillOpacity:1}).addTo(arcLayer);
+    const line = L.polyline(curve(a.a, a.b), {color:"#184678", weight:w, opacity:0.7, lineCap:"round"}).addTo(arcLayer);
+    L.circleMarker(a.b, {radius:Math.max(2.5,w*0.55), color:"#ffffff", weight:1.5, fillColor:"#184678", fillOpacity:1}).addTo(arcLayer);
     line.bindTooltip(`<b>${esc(a.on)} → ${esc(a.dn)}</b><br><span class="v">${fmt.int(a.n)}</span> net people a year, 2019–23<br>${fmt.int(a.p)} a year in 2015–19`, {sticky:true, className:"tt"});
   });
 }
