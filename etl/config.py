@@ -45,6 +45,7 @@ URLS = {
     "popest_agesex_2020s": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/counties/asrh/cc-est2024-agesex-06.csv",
     "popest_race_2020s": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/counties/asrh/cc-est2024-alldata-06.csv",
     "popest_race_2010s": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2019/counties/asrh/cc-est2019-alldata-06.csv",
+    "pl_2020": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/California/ca2020.pl.zip",
     "popest_agesex_2010s": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2019/counties/asrh/cc-est2019-agesex-06.csv",
     "qcew_area": "https://data.bls.gov/cew/data/api/{year}/a/area/{fips}.csv",
     "acs_table": "https://www2.census.gov/programs-surveys/acs/summary_file/{vintage}/table-based-SF/data/5YRData/acsdt5y{vintage}-{table}.dat",

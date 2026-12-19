@@ -37,10 +37,15 @@ FIELDS = [
     "diversity_index_2024", "diversity_index_chg", "largest_group",
     "non_english_home_pct", "spanish_home_pct", "asian_pi_lang_home_pct", "limited_english_pct",
     "top_non_english_lang", "second_non_english_lang", "second_lang_home_pct",
+    # Incarcerated / group-quarters population (2020 Census P5, PEP GQ estimates)
+    "incarcerated_adult_2020", "incarcerated_pct_2020", "prison_county", "gq_chg_2020_24",
+    "gq_chg_rate_2020_24", "netdom_ex_gq_rate_2020_24", "netdom_ex_gq_rate_2015_19",
 ]
 
 
 def _clean(v):
+    if isinstance(v, bool):
+        return v
     if isinstance(v, float):
         return None if pd.isna(v) else round(v, 2)
     return v
@@ -95,9 +100,12 @@ def build():
         "core_netdom_pre": int(summary.loc["Urban core", "netdom_2015_19"]),
         "core_netdom_post": int(summary.loc["Urban core", "netdom_2020_24"]),
         "zmonth": zmonth,
+        "rural_gq_chg": int(summary.loc["Rural", "gq_chg_2020_24"]),
+        "rural_netdom_post": int(summary.loc["Rural", "netdom_2020_24"]),
         "by_type": {
             "netdom_rate_2015_19": wavg("netdom_rate_2015_19"),
             "netdom_rate_2020_24": wavg("netdom_rate_2020_24"),
+            "netdom_ex_gq_rate_2020_24": wavg("netdom_ex_gq_rate_2020_24"),
             "zhvi_chg_pct": wavg("zhvi_chg_pct"),
             "price_to_income": wavg("price_to_income"),
             "wfh_pct": wavg("wfh_pct"),
