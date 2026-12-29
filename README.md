@@ -1,4 +1,9 @@
 <p align="center">
+  <a href="https://bluelambventures-lab.github.io/rural-housing-migration-patterns/"><img src="docs/preview.png" alt="California map of net movers out of urban cores by county" width="900"></a>
+</p>
+<h3 align="center"><a href="https://bluelambventures-lab.github.io/rural-housing-migration-patterns/">Open the live map →</a></h3>
+
+<p align="center">
   <img src="assets/blv-lamb.png" alt="Blue Lamb Ventures" width="120">
 </p>
 
